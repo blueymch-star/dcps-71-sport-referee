@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大庄國小 71 週年校慶運動會｜活動組工作指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 日系繪本風：和紙白底 + 3px 墨灰粗線框 + 四色平塗 */
+    --bg-washi: #FFFCF6;
+    --surface: #FFFCF6;
+    --ink: #3E3A39;
+    --ink-muted: #635D5B;
+
+    --coral: #F2A497;
+    --coral-soft: #FDECE9;
+    --yamabuki: #F6D27A;
+    --yamabuki-soft: #FEF7E3;
+    --mizuiro: #A8D3E6;
+    --mizuiro-soft: #EDF6FA;
+    --wakatake: #B9DAA5;
+    --wakatake-soft: #F1F8EC;
+    --track-lavender: #DFD3F0;
+    --track-lavender-soft: #F4EFFB;
+
+    --border-w: 3px;
+    --border-ink: var(--border-w) solid var(--ink);
+    --border-ink-thin: 2px solid var(--ink);
+    --radius-xl: 24px;
+    --radius-lg: 20px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --shadow-pop: 4px 4px 0 var(--ink);
+    --shadow-pop-sm: 2px 2px 0 var(--ink);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    font-size: 14pt;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg-washi);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding-block-end: 3rem;
+    background: var(--bg-washi);
+    color: var(--ink);
+  }
+
+  svg text {
+    font-family: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .site-header {
+    background: var(--yamabuki);
+    color: var(--ink);
+    padding: 1rem 1rem 0.95rem;
+    border-block-end: var(--border-ink);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-kicker {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .brand-title {
+    margin: 0.15rem 0 0;
+    font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--bg-washi);
+    border: var(--border-ink-thin);
+    box-shadow: var(--shadow-pop-sm);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tabs-shell {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bg-washi);
+    border-block-end: var(--border-ink);
+  }
+
+  .tabs-container {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 0.65rem;
+  }
+
+  .tablist-scroller {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.55rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: inline proximity;
+  }
+
+  .tablist-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  [role="tab"] {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    appearance: none;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.45rem 0.9rem;
+    min-height: 44px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  [role="tab"]:hover {
+    color: var(--ink);
+    background: var(--mizuiro-soft);
+    border-color: var(--ink);
+  }
+
+  [role="tab"]:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  [role="tab"][aria-selected="true"] {
+    color: var(--ink);
+    background: var(--coral);
+    border: var(--border-ink-thin);
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  .tab-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--bg-washi);
+    flex: none;
+  }
+
+  [role="tab"][aria-selected="true"] .tab-dot {
+    background: var(--yamabuki);
+  }
+
+  .tab-dot.is-done {
+    background: var(--wakatake);
+  }
+
+  .panels-stage {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 1.1rem 0.85rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [role="tabpanel"] {
+    grid-area: 1 / 1;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  [role="tabpanel"][hidden] {
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border: var(--border-ink);
+    border-radius: var(--radius-xl);
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow-pop);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .staff-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  .staff-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 18px;
+    background: var(--coral);
+    border: var(--border-ink);
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  .staff-name {
+    margin: 0;
+    font-size: 1.26rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .staff-subtitle {
+    margin: 0.16rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    appearance: none;
+    border: var(--border-ink-thin);
+    background: var(--bg-washi);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.45rem 0.9rem;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: var(--shadow-pop-sm);
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--yamabuki-soft);
+    transform: translate(-1px, -1px);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+  }
+
+  .btn-primary {
+    background: var(--coral);
+    color: var(--ink);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--yamabuki);
+  }
+
+  .btn-outline-sky {
+    background: var(--mizuiro-soft);
+    color: var(--ink);
+  }
+
+  .btn-outline-sky:hover:not(:disabled) {
+    background: var(--mizuiro);
+  }
+
+  .role-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--mizuiro-soft);
+    color: var(--ink);
+    border: var(--border-ink-thin);
+  }
+
+  .role-chip.is-family {
+    background: var(--wakatake-soft);
+  }
+
+  .role-chip.is-run50 {
+    background: var(--yamabuki-soft);
+  }
+
+  .role-chip.is-relay {
+    background: var(--coral-soft);
+  }
+
+  .role-chip.is-gap {
+    background: var(--yamabuki);
+    border-style: dashed;
+  }
+
+  .progress-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.8rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .progress-track {
+    flex: 1 1 180px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--bg-washi);
+    border: var(--border-ink-thin);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--wakatake);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* 精簡個人場次時間軸卡片：左資訊 + 右站位亮點圖 */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .task-card {
+    background: var(--surface);
+    border: var(--border-ink);
+    border-radius: var(--radius-xl);
+    padding: 1.05rem 1.15rem;
+    box-shadow: var(--shadow-pop);
+    break-inside: avoid;
+  }
+
+  .task-card.theme-gap {
+    background: var(--yamabuki-soft);
+    border-style: dashed;
+  }
+
+  .task-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: 0.75rem;
+    padding-block-end: 0.65rem;
+    border-block-end: 2px dashed var(--ink);
+  }
+
+  .task-time {
+    display: inline-block;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--mizuiro);
+    color: var(--ink);
+    border: var(--border-ink-thin);
+    margin-inline-end: 0.45rem;
+  }
+
+  .theme-family .task-time { background: var(--wakatake); }
+  .theme-run50 .task-time { background: var(--yamabuki); }
+  .theme-relay .task-time { background: var(--coral); }
+  .theme-gap .task-time { background: var(--yamabuki); }
+
+  .task-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--ink);
+    display: inline;
+  }
+
+  .task-role-pill {
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    background: var(--mizuiro-soft);
+    color: var(--ink);
+    border: var(--border-ink-thin);
+  }
+
+  .theme-family .task-role-pill { background: var(--wakatake); }
+  .theme-run50 .task-role-pill { background: var(--yamabuki); }
+  .theme-relay .task-role-pill { background: var(--coral); }
+  .theme-gap .task-role-pill { background: var(--yamabuki); }
+
+  .task-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  @media (max-width: 780px) {
+    .task-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sub-sessions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-block-end: 0.6rem;
+  }
+
+  .sub-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: var(--bg-washi);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+
+  .sub-pill.is-special {
+    background: var(--yamabuki);
+  }
+
+  .location-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--mizuiro-soft);
+    border: var(--border-ink-thin);
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-block-end: 0.6rem;
+  }
+
+  .theme-family .location-banner { background: var(--wakatake-soft); }
+  .theme-run50 .location-banner { background: var(--yamabuki-soft); }
+  .theme-relay .location-banner { background: var(--coral-soft); }
+  .theme-gap .location-banner { background: var(--yamabuki); }
+
+  .partners-line {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-block-end: 0.6rem;
+    overflow-wrap: break-word;
+  }
+
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.52rem 0.72rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-washi);
+    border: var(--border-ink-thin);
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .check-item:hover {
+    background: var(--mizuiro-soft);
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--ink);
+    flex: none;
+    cursor: pointer;
+  }
+
+  .check-item.is-checked {
+    background: var(--wakatake-soft);
+  }
+
+  .check-item.is-checked span {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .pos-map-box {
+    background: var(--bg-washi);
+    border: var(--border-ink-thin);
+    border-radius: var(--radius-lg);
+    padding: 0.65rem 0.72rem;
+    min-width: 0;
+  }
+
+  .pos-map-cap {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-block-end: 0.42rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .pos-map-legend {
+    background: var(--coral-soft);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.08rem 0.48rem;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .pos-map-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .equip-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .equip-tab-btn {
+    appearance: none;
+    border: var(--border-ink-thin);
+    background: var(--bg-washi);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.28rem 0.58rem;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+
+  .equip-tab-btn:hover {
+    background: var(--yamabuki-soft);
+  }
+
+  .equip-tab-btn[aria-pressed="true"] {
+    background: var(--yamabuki);
+    color: var(--ink);
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  .equip-mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    margin-block-end: 0.48rem;
+  }
+
+  .equip-mini-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.18rem 0.52rem;
+    border-radius: 999px;
+    background: var(--mizuiro-soft);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .theme-family .equip-mini-tag {
+    background: var(--wakatake-soft);
+  }
+
+  .theme-run50 .equip-mini-tag {
+    background: var(--yamabuki-soft);
+  }
+
+  .equip-place-note {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-block-end: 0.45rem;
+    line-height: 1.48;
+    background: var(--yamabuki-soft);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-sm);
+    padding: 0.38rem 0.55rem;
+  }
+
+  .equip-print-summary {
+    display: none;
+  }
+
+  /* 全場總覽規則區與響應式表格 */
+  .section-card {
+    background: var(--surface);
+    border: var(--border-ink);
+    border-radius: var(--radius-xl);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .section-title {
+    margin: 0 0 0.85rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    text-wrap: balance;
+  }
+
+  .race-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  details.race-detail {
+    border: var(--border-ink);
+    border-radius: var(--radius-lg);
+    background: var(--bg-washi);
+    overflow: hidden;
+    break-inside: avoid;
+  }
+
+  details.race-detail[open] {
+    background: var(--surface);
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  details.race-detail > summary {
+    padding: 0.75rem 0.95rem;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    min-height: 46px;
+    background: var(--mizuiro-soft);
+  }
+
+  details.race-detail[open] > summary {
+    background: var(--mizuiro);
+    border-block-end: var(--border-ink-thin);
+  }
+
+  details.race-detail > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .badge-time {
+    background: var(--bg-washi);
+    color: var(--ink);
+    border: var(--border-ink-thin);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .badge-grade {
+    background: var(--yamabuki);
+    color: var(--ink);
+    border: var(--border-ink-thin);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .summary-caret {
+    font-size: 0.8rem;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  details.race-detail[open] .summary-caret::before { content: "▲ 收合"; }
+  details.race-detail:not([open]) .summary-caret::before { content: "▼ 展開規則與動線圖"; }
+
+  .race-body {
+    padding: 0.4rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 0.6rem;
+    margin-block-start: 0.45rem;
+  }
+
+  .meta-box {
+    background: var(--mizuiro-soft);
+    border: var(--border-ink-thin);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.78rem;
+    font-size: 0.88rem;
+    break-inside: avoid;
+  }
+
+  .meta-box strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink);
+    margin-block-end: 0.18rem;
+  }
+
+  .equip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+
+  .equip-tag {
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: var(--yamabuki-soft);
+    color: var(--ink);
+    border: var(--border-ink-thin);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .rule-ol {
+    margin: 0;
+    padding-inline-start: 1.35rem;
+    font-size: 0.98rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+
+  .penalty-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .penalty-item {
+    background: var(--coral-soft);
+    border: var(--border-ink-thin);
+    color: var(--ink);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.78rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    break-inside: avoid;
+  }
+
+  .svg-wrap {
+    background: var(--bg-washi);
+    border: var(--border-ink-thin);
+    border-radius: var(--radius-lg);
+    padding: 0.65rem;
+    break-inside: avoid;
+  }
+
+  .svg-cap {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-block-end: 0.42rem;
+  }
+
+  .svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .track-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 0.75rem;
+    margin-block-end: 0.8rem;
+  }
+
+  .track-rules-grid .meta-box:nth-child(2) { background: var(--wakatake-soft); }
+  .track-rules-grid .meta-box:nth-child(3) { background: var(--yamabuki-soft); }
+  .track-rules-grid .meta-box:nth-child(4) { background: var(--coral-soft); }
+
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(560px, 75vh);
+    container-type: inline-size;
+    border: var(--border-ink);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.94rem;
+    --label-1: "姓名";
+    --label-2: "09:40–10:40 1–6年級趣味";
+    --label-3: "10:40–11:00 親子圈力衝刺";
+    --label-4: "11:00–11:20 1–2年級50m";
+    --label-5: "11:20–11:50 大隊接力";
+  }
+
+  table.sched-table {
+    --label-1: "項次";
+    --label-2: "時間";
+    --label-3: "節目名稱";
+    --label-4: "參加人員";
+    --label-5: "場地／備註";
+  }
+
+  thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  thead th {
+    background: var(--mizuiro);
+    color: var(--ink);
+    text-align: left;
+    padding: 0.68rem 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    border-block-end: var(--border-ink);
+    border-inline-end: var(--border-ink-thin);
+    text-wrap: balance;
+  }
+
+  thead th:last-child {
+    border-inline-end: 0;
+  }
+
+  tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--yamabuki-soft);
+    color: var(--ink);
+    font-weight: 800;
+    text-align: left;
+    padding: 0.62rem 0.78rem;
+    border-block-end: var(--border-ink-thin);
+    border-inline-end: var(--border-ink-thin);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 0.62rem 0.78rem;
+    border-block-end: var(--border-ink-thin);
+    border-inline-end: 1.5px solid rgb(62 58 57 / 0.22);
+    vertical-align: top;
+    background: var(--bg-washi);
+    overflow-wrap: break-word;
+  }
+
+  tbody td:last-child {
+    border-inline-end: 0;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  tbody tr.is-highlight td,
+  tbody tr.is-highlight th {
+    background: var(--wakatake-soft);
+  }
+
+  .gap-note {
+    display: inline-block;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+    background: var(--yamabuki);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 0.84rem;
+  }
+
+  .staff-jump {
+    appearance: none;
+    border: var(--border-ink-thin);
+    background: var(--bg-washi);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  .staff-jump:hover {
+    background: var(--coral);
+  }
+
+  @container (width < 600px) {
+    .table-wrapper {
+      max-block-size: none;
+      overflow: visible;
+      border: 0;
+      padding: 2px;
+      background: transparent;
+    }
+    table, thead, tbody, tr, th, td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      margin-block-end: 0.85rem;
+      border: var(--border-ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-washi);
+      box-shadow: var(--shadow-pop-sm);
+    }
+    tbody th {
+      position: static;
+      border-inline-end: 0;
+      border-block-end: var(--border-ink-thin);
+      background: var(--mizuiro);
+      color: var(--ink);
+    }
+    tbody tr.is-highlight th {
+      background: var(--wakatake);
+    }
+    tbody td {
+      padding: 0.48rem 0.78rem;
+      border-inline-end: 0;
+      border-block-end: 1.5px dashed rgb(62 58 57 / 0.35);
+    }
+    tbody td:last-child {
+      border-block-end: 0;
+    }
+    tbody td:nth-child(2)::before { content: var(--label-2) "："; font-weight: 800; color: var(--ink); }
+    tbody td:nth-child(3)::before { content: var(--label-3) "："; font-weight: 800; color: var(--ink); }
+    tbody td:nth-child(4)::before { content: var(--label-4) "："; font-weight: 800; color: var(--ink); }
+    tbody td:nth-child(5)::before { content: var(--label-5) "："; font-weight: 800; color: var(--ink); }
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .pill-btn {
+    appearance: none;
+    border: var(--border-ink-thin);
+    background: var(--bg-washi);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0.36rem 0.8rem;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 38px;
+    box-shadow: var(--shadow-pop-sm);
+  }
+
+  .pill-btn[aria-pressed="true"] {
+    background: var(--mizuiro);
+    color: var(--ink);
+  }
+
+  .toast {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--yamabuki);
+    color: var(--ink);
+    border: var(--border-ink);
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 99;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .toast.is-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 540px) {
+    .panels-stage {
+      padding: 0.85rem 0.55rem;
+    }
+    .hero-card,
+    .section-card,
+    .task-card {
+      padding: 0.9rem 0.85rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-pop-sm);
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .tabs-shell,
+    .action-row,
+    .filter-pills,
+    .toast {
+      display: none !important;
+    }
+    .site-header {
+      background: #ffffff !important;
+      color: var(--ink) !important;
+      border-block-end: var(--border-ink);
+      padding: 0.4rem 0;
+    }
+    .meta-pill {
+      background: #ffffff;
+      box-shadow: none;
+    }
+    .panels-stage {
+      padding: 0.5rem 0;
+      display: block;
+    }
+    [role="tabpanel"][hidden] {
+      display: none !important;
+    }
+    .task-card, .hero-card, .section-card, details.race-detail[open], .btn, .staff-jump, .staff-avatar, .pill-btn {
+      box-shadow: none !important;
+      background: #ffffff !important;
+    }
+    .task-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+    }
+    .table-wrapper {
+      max-block-size: none;
+      overflow: visible;
+    }
+    .equip-tabs {
+      display: none !important;
+    }
+    .equip-print-summary {
+      display: block;
+      margin-block-start: 0.45rem;
+      padding-top: 0.35rem;
+      border-top: 2px dashed var(--ink);
+      font-size: 0.72rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="brand-kicker">新竹市香山區大庄國民小學｜七一大庄・五力飛揚</div>
+      <h1 class="brand-title">71 週年校慶運動會・活動組工作指南</h1>
+    </div>
+    <div class="header-meta">
+      <span class="meta-pill">📅 115 年 12 月 12 日（六）</span>
+      <span class="meta-pill">👥 教師裁判組 12 位專屬分頁</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-shell" aria-label="工作人員與總覽分頁">
+  <div class="tabs-container">
+    <div class="tablist-scroller" id="tablist" role="tablist" aria-label="活動組工作人員分頁">
+      <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0" data-key="overview">
+        <span class="tab-dot"></span>📋 全場總覽
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="panels-stage" id="panels-stage">
+  <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+    <div class="panel-inner" id="overview-mount"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const GUIDE_DATA = {
+  "programSchedule": [
+    {
+      "no": "01",
+      "time": "08:00",
+      "title": "Miki 街舞",
+      "performer": "熱舞社團團隊",
+      "power": "美感力",
+      "area": "舞台"
+    },
+    {
+      "no": "02",
+      "time": "08:05",
+      "title": "大庄跆拳道",
+      "performer": "跆拳道社團團隊",
+      "power": "美感力",
+      "area": "舞台"
+    },
+    {
+      "no": "03",
+      "time": "08:10",
+      "title": "日本傘舞",
+      "performer": "新住民團隊",
+      "power": "美感力",
+      "area": "舞台"
+    },
+    {
+      "no": "04",
+      "time": "08:15",
+      "title": "運動員進場",
+      "performer": "全校師生",
+      "power": "群體力",
+      "area": "操場"
+    },
+    {
+      "no": "05",
+      "time": "08:35",
+      "title": "開幕典禮",
+      "performer": "全校師生",
+      "power": "道德力",
+      "area": "司令台"
+    },
+    {
+      "no": "06",
+      "time": "08:50",
+      "title": "頒發家長會當選證書",
+      "performer": "全校師生",
+      "power": "道德力",
+      "area": "司令台"
+    },
+    {
+      "no": "07",
+      "time": "08:52",
+      "title": "頒發熱心助學感謝狀",
+      "performer": "全校師生",
+      "power": "道德力",
+      "area": "司令台"
+    },
+    {
+      "no": "08",
+      "time": "08:54",
+      "title": "表揚資深志工",
+      "performer": "全校師生",
+      "power": "道德力",
+      "area": "司令台"
+    },
+    {
+      "no": "09",
+      "time": "08:55",
+      "title": "舞蹈表演：風起・扇耀舞台",
+      "performer": "六年級",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "10",
+      "time": "09:00",
+      "title": "舞蹈表演：棍舞歡騰盛典",
+      "performer": "五年級",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "11",
+      "time": "09:05",
+      "title": "舞蹈表演：想成功向前衝",
+      "performer": "一年級",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "12",
+      "time": "09:10",
+      "title": "舞蹈表演：大夢想家",
+      "performer": "二年級",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "13",
+      "time": "09:15",
+      "title": "舞蹈表演：花漾・春日綻放",
+      "performer": "三年級",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "14",
+      "time": "09:20",
+      "title": "舞蹈表演：武躍・錦彩飛揚",
+      "performer": "四年級",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "15",
+      "time": "09:25",
+      "title": "親子律動：「蕉」你一起動一動",
+      "performer": "幼兒園學生、家長",
+      "power": "美感力",
+      "area": "操場"
+    },
+    {
+      "no": "16",
+      "time": "09:30",
+      "title": "幼兒親子趣味競賽：串串接接",
+      "performer": "幼兒園學生、家長",
+      "power": "知識力",
+      "area": "操場"
+    },
+    {
+      "no": "17",
+      "time": "09:40",
+      "title": "趣味競賽：「巾」球運送",
+      "performer": "三年級",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "fun"
+    },
+    {
+      "no": "18",
+      "time": "09:50",
+      "title": "趣味競賽：罐罐相連",
+      "performer": "四年級",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "fun"
+    },
+    {
+      "no": "19",
+      "time": "10:00",
+      "title": "趣味競賽：大庄躍進",
+      "performer": "五年級",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "fun"
+    },
+    {
+      "no": "20",
+      "time": "10:10",
+      "title": "趣味競賽：呼拉圈小鐵人",
+      "performer": "六年級",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "fun"
+    },
+    {
+      "no": "21",
+      "time": "10:20",
+      "title": "趣味競賽：粒粒皆辛苦",
+      "performer": "二年級",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "fun"
+    },
+    {
+      "no": "22",
+      "time": "10:30",
+      "title": "趣味競賽：螞蟻搬豆",
+      "performer": "一年級",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "fun"
+    },
+    {
+      "no": "23",
+      "time": "10:40",
+      "title": "親子趣味競賽：圈力衝刺",
+      "performer": "學生、家長",
+      "power": "知識力",
+      "area": "大操場",
+      "block": "family"
+    },
+    {
+      "no": "24",
+      "time": "10:50",
+      "title": "親子大隊接力",
+      "performer": "幼兒園",
+      "power": "體能力",
+      "area": "紫色跑道"
+    },
+    {
+      "no": "25",
+      "time": "11:00",
+      "title": "50 公尺跑走",
+      "performer": "一年級",
+      "power": "體能力",
+      "area": "紫色跑道",
+      "block": "run50"
+    },
+    {
+      "no": "26",
+      "time": "11:10",
+      "title": "50 公尺跑走",
+      "performer": "二年級",
+      "power": "體能力",
+      "area": "紫色跑道",
+      "block": "run50"
+    },
+    {
+      "no": "27",
+      "time": "11:20",
+      "title": "大隊接力決賽（三年級）",
+      "performer": "三年級",
+      "power": "體能力",
+      "area": "紫色跑道",
+      "block": "relay"
+    },
+    {
+      "no": "28",
+      "time": "11:30",
+      "title": "大隊接力決賽（四年級）",
+      "performer": "四年級",
+      "power": "體能力",
+      "area": "紫色跑道",
+      "block": "relay"
+    },
+    {
+      "no": "29",
+      "time": "11:40",
+      "title": "大隊接力決賽（五年級）",
+      "performer": "五年級",
+      "power": "體能力",
+      "area": "紫色跑道",
+      "block": "relay"
+    },
+    {
+      "no": "30",
+      "time": "12:00",
+      "title": "庄情薪傳接力賽",
+      "performer": "校友、教職員、家長",
+      "power": "群體力",
+      "area": "紫色跑道"
+    },
+    {
+      "no": "31",
+      "time": "12:20",
+      "title": "閉幕典禮",
+      "performer": "全校師生",
+      "power": "道德力",
+      "area": "廣場"
+    },
+    {
+      "no": "32",
+      "time": "13:00",
+      "title": "場地復原",
+      "performer": "學務處、總務處",
+      "power": "道德力",
+      "area": "全區"
+    }
+  ],
+  "funRaces": [
+    {
+      "id": "fun_g3",
+      "gradeLabel": "三年級",
+      "eventNo": "17",
+      "time": "09:40",
+      "title": "「巾」球運送",
+      "participants": "每班 24 人（2 人一組，共 12 組）",
+      "timingRule": "鳴槍後開始計時，採計 11 組小朋友完成時間；最後一組須穿號碼衣，通過起終點線為計時依據。",
+      "distance": "10 公尺折返（大操場）",
+      "layoutType": "roundtrip",
+      "equipment": [
+        "毛巾 ×5（班級自備）",
+        "排球 ×5",
+        "交通錐 ×5",
+        "號碼衣 ×5",
+        "碼表 ×5"
+      ],
+      "rules": [
+        "起點與折返點相距 10 公尺；起點線後方設有「預備線」，兩線之間為交接區。",
+        "出發人員兩人一組，將排球擺放毛巾中央，兩人各拉毛巾兩角抬起排球保持平衡前進（可走或跑，球不可落地，全程雙手不可觸碰排球）。",
+        "第一組繞過折返點交通錐後折返，在交接區內直接將毛巾四角交接給下一組；未輪到組別須在「預備線」後方蹲下等待。"
+      ],
+      "penalties": [
+        "前進過程中雙手觸碰排球，每次違規加罰 5 秒。",
+        "排球中途掉落須原地停下，由一人撿球、另一人將毛巾鋪平放好再抬起前進；未放妥即前進每次加罰 5 秒。",
+        "越過起點線提前交接，每次違規加罰 5 秒。"
+      ]
+    },
+    {
+      "id": "fun_g4",
+      "gradeLabel": "四年級",
+      "eventNo": "18",
+      "time": "09:50",
+      "title": "罐罐相連",
+      "participants": "每班 23 人（2 人一組，共 12 組）",
+      "timingRule": "鳴槍後開始計時，採計 11 組小朋友完成時間；最後一組須穿號碼衣，通過起終點線為計時依據。",
+      "distance": "10 公尺折返",
+      "layoutType": "roundtrip",
+      "equipment": [
+        "易開罐 ×3 ×5 = 15",
+        "號碼衣 ×5",
+        "碼表 ×5",
+        "交通錐 ×5"
+      ],
+      "rules": [
+        "起點與折返點相距 10 公尺；起點線後方設有「預備線」，兩線之間為交接區。",
+        "出發人員兩人一組，手握外側易開罐的前端，共同夾住中間的易開罐保持平衡前進（可走路或跑步，雙手不可觸碰中間夾住的易開罐）。",
+        "繞過折返點交通錐折返後，於交接區內將易開罐傳給下一組；未輪到組別須在「預備線」後方蹲下等待。"
+      ],
+      "penalties": [
+        "雙手觸碰中間夾住的易開罐，違反者每次加罰 5 秒。",
+        "易開罐中途掉落須原地停下撿回重新夾好才可前進；未夾好即前進每次加罰 5 秒。",
+        "越過起點線提前交接，每次違規加罰 5 秒。"
+      ]
+    },
+    {
+      "id": "fun_g5",
+      "gradeLabel": "五年級",
+      "eventNo": "19",
+      "time": "10:00",
+      "title": "大庄躍進",
+      "participants": "每班 22 人",
+      "timingRule": "鳴槍後開始計時，採計第 20 位小朋友完成時間；最後一位須穿號碼衣，通過起終點線為計時依據。",
+      "distance": "5 公尺折返",
+      "layoutType": "roundtrip",
+      "equipment": [
+        "巧拼 ×2 ×5（共 10 塊）",
+        "交通錐 ×5",
+        "號碼衣 ×5",
+        "碼表 ×5"
+      ],
+      "rules": [
+        "起點與折返點相距 5 公尺；起點線後方設有「預備線」，兩線之間為交接區。",
+        "利用兩塊巧拼保持平衡前進，前進過程中雙腳必須踩在巧拼上，不可落地。",
+        "第一位繞過折返點交通錐折返後，將巧拼傳給下一位；未輪到學生須在「預備線」後方蹲下等待。"
+      ],
+      "penalties": [
+        "人若中途掉落在巧拼外，須在原地放好巧拼、雙腳重新回到巧拼上才可前進；未回到即前進者每次加罰 5 秒。",
+        "越過起點線提前交接，每次違規加罰 5 秒。"
+      ]
+    },
+    {
+      "id": "fun_g6",
+      "gradeLabel": "六年級",
+      "eventNo": "20",
+      "time": "10:10",
+      "title": "呼拉圈小鐵人",
+      "participants": "每班 26 人",
+      "timingRule": "鳴槍後開始計時，採計 24 名小朋友完成時間；B 邊最後一位（第 24 棒）須穿號碼衣，以身體通過 A 邊起點線（終點）為停錶依據。",
+      "distance": "10 公尺雙向對向（A 邊 ↔ B 邊）",
+      "layoutType": "twoway",
+      "equipment": [
+        "呼拉圈 ×5",
+        "號碼衣 ×5",
+        "碼錶 ×5"
+      ],
+      "rules": [
+        "兩邊起點線（A 邊、B 邊）相距 10 公尺，兩側起點線後方皆設「預備線」與交接區。",
+        "鳴槍後 A 邊第一位以「手拿呼拉圈繞圈跳繩」方式前進至 B 邊，前進時呼拉圈需確實繞過全身。",
+        "未輪到的學生皆須在「預備線」後方蹲下等待；待隊友接近時，下一棒方可進入交接區準備交接。"
+      ],
+      "penalties": [
+        "中途絆倒或卡住需原地調整後繼續，不可直接拿著呼拉圈奔跑；經裁判提醒仍未改善，視同違規加罰 5 秒。",
+        "越過起點線提前交接，每次違規加罰 5 秒。"
+      ]
+    },
+    {
+      "id": "fun_g2",
+      "gradeLabel": "二年級",
+      "eventNo": "21",
+      "time": "10:20",
+      "title": "粒粒皆辛苦",
+      "participants": "每班 22 人",
+      "timingRule": "鳴槍後開始計時，採計 22 位小朋友完成時間；最後一位須穿號碼衣，通過起終點線為計時依據。",
+      "distance": "10 公尺折返",
+      "layoutType": "roundtrip",
+      "equipment": [
+        "水桶 ×5（班級自備）",
+        "飛盤 ×4 ×5 = 20",
+        "樂樂棒球 ×4 ×5 = 20",
+        "交通錐 ×5",
+        "號碼衣 ×5",
+        "碼表 ×5"
+      ],
+      "rules": [
+        "起點與折返點交通錐相距 10 公尺；起點線後方設有「預備線」，兩線之間為交接區。",
+        "鳴槍後第一位手提裝有 4 顆樂樂棒球的水桶出發，去程依序將球擺放在地上 4 個飛盤內，繞過交通錐後，回程依序將飛盤上的球撿回水桶內跑回起點線。",
+        "未輪到的學生須在「預備線」後方蹲下等待；回程跑者須在起點線後方（交接區內）將水桶與球交給下一位同學。"
+      ],
+      "penalties": [
+        "樂樂棒球中途滾出飛盤外不可前進，須原地停下放回飛盤內；未放妥即前進者，每次違規加罰 5 秒。",
+        "若越過起點線提前交接，每次違規加罰 5 秒。"
+      ]
+    },
+    {
+      "id": "fun_g1",
+      "gradeLabel": "一年級",
+      "eventNo": "22",
+      "time": "10:30",
+      "title": "螞蟻搬豆",
+      "participants": "每班 24 人（2 人一組，共 12 組）",
+      "timingRule": "鳴槍後開始計時，採計 11 組小朋友完成時間；最後一組須穿號碼衣，通過起終點線為計時依據。",
+      "distance": "10 公尺折返（大操場）",
+      "layoutType": "roundtrip",
+      "equipment": [
+        "排球 ×5",
+        "交通錐 ×5",
+        "號碼衣 ×5",
+        "碼表 ×5"
+      ],
+      "rules": [
+        "起點與折返點相距 10 公尺；起點線後方設有「預備線」，兩線之間為交接區。",
+        "出發人員兩人一組，面對面站立（側身前進），雙手互相握住對方的手腕或前臂形成「轎子」，將排球放置在手臂上保持平衡前進（可走路或跑步，球不可落地）。",
+        "第一組繞過折返點交通錐後折返，以接力方式在起點線後方（交接區內）直接將球交接給下一組；未輪到組別須在「預備線」後方蹲下等待。"
+      ],
+      "penalties": [
+        "雙手不可夾住排球或抱住排球，違規者每次加罰 5 秒。",
+        "排球中途掉落須原地停下，由一位同學將球撿回重新放妥於手臂上才可前進；未在原地放妥即前進者，每次違規加罰 5 秒。",
+        "越過起點線提前交接，每次違規加罰 5 秒。"
+      ]
+    }
+  ],
+  "familyRace": {
+    "id": "family_circle",
+    "gradeLabel": "親子趣味競賽",
+    "eventNo": "23",
+    "time": "10:40",
+    "title": "圈力衝刺",
+    "participants": "家長及學生 2 人一組，每隊 5 組，分為藍、黃、紫、橘四隊",
+    "timingRule": "通過起點線後下一組即可出發，以整隊最快完成的隊伍為優勝。",
+    "distance": "10 公尺折返（預備線蹲下等待 → 起點線 → 折返線交通錐）",
+    "layoutType": "family_roundtrip",
+    "equipment": [
+      "敏捷圈 2 個（每隊）",
+      "交通錐 2 個",
+      "藍・黃・紫・橘 4 隊號碼衣／獎品"
+    ],
+    "rules": [
+      "家長 1 人與其孩子 1 人為一組，未輪到組別於預備線後方蹲下等待。",
+      "去程：家長移動敏捷圈，讓孩子雙腳跳進敏捷圈內慢慢向前移動；孩子移動過程不可離開敏捷圈，若離開需退回上一個位置，親子協力移動至交通錐處孩子手觸碰交通錐即能折返。",
+      "回程：換成孩子移動敏捷圈，讓家長雙腳跳進圈圈內，向前移動折返回起點線。",
+      "通過起點線後，下一組即可出發，以整隊最快完成的隊伍為優勝。"
+    ],
+    "penalties": [
+      "去程或回程跳出／離開敏捷圈，須退回上一個位置重新移動，不可跨步偷跑。",
+      "去程須由孩子手觸碰折返線交通錐後方可折返；通過起點線後方可換下一組出發。"
+    ]
+  },
+  "staff": [
+    {
+      "name": "永明",
+      "summary": "趣味賽與 50m 主發令主持 → 大隊接力接力區(二)",
+      "blocks": {
+        "fun": {
+          "role": "發令主持",
+          "posType": "host",
+          "location": "發令台／起點線旁（面向全場賽道）",
+          "partners": [
+            "無（獨立主控發令）"
+          ],
+          "notes": [
+            "主持 09:40–10:30 一至六年級共 6 場趣味賽流程並鳴槍發令。",
+            "確認起終點計時與折返／對側組就位後發令開賽。"
+          ]
+        },
+        "family": {
+          "role": "主持發令",
+          "posType": "host",
+          "location": "發令台／親子起點線旁",
+          "partners": [
+            "總檢錄：子毅",
+            "發號碼衣兼檢錄：宛融(藍)、怡文(黃)、佩怡(紫)、佩娟(橘)",
+            "計時：靖旻(藍)、依琳(黃)、怡伶(紫)、庭歡(橘)"
+          ],
+          "notes": [
+            "主持 10:40 親子《圈力衝刺》並鳴槍發令。",
+            "確認藍、黃、紫、橘四隊就位與計時就緒後開賽。"
+          ]
+        },
+        "run50": {
+          "role": "主持發令",
+          "posType": "host",
+          "location": "六道紫色跑道・50m 起跑線",
+          "partners": [
+            "依琳"
+          ],
+          "notes": [
+            "11:00 一年級、11:10 二年級 50 公尺跑走共同主持發令與鳴槍。"
+          ]
+        },
+        "relay": {
+          "role": "接力區裁判 (二)",
+          "posType": "relay2",
+          "location": "大隊接力・接力區 (二)",
+          "partners": [
+            "庭歡"
+          ],
+          "notes": [
+            "駐守 11:20 三年級、11:30 四年級、11:40 五年級之接力區 (二)。",
+            "監督傳接棒無超區，並引導接棒完畢選手迅速讓開跑道。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "子毅",
+      "summary": "趣味賽器材擺放 → 親子總檢錄與廣播聯絡 → 50m 空檔轉場 → 大隊接力檢錄",
+      "blocks": {
+        "fun": {
+          "role": "器材組（擺放／換場）",
+          "posType": "equip",
+          "location": "大操場器材整備區與戊～甲 5 班賽道（依場次擺放）",
+          "partners": [
+            "杭初",
+            "器材組小志工 9 位"
+          ],
+          "notes": [
+            "依三、四、五、六、二、一年級順序擺放並撤換各場器材（注意五年級 5m、六年級 A↔B 雙向免錐、二年級中段每道 4 飛盤）。",
+            "清點並分發號碼衣×5（交各道最後一棒）、碼表×5（交起終點裁判）。"
+          ]
+        },
+        "family": {
+          "role": "檢錄裁判（總名單／廣播聯絡）",
+          "posType": "checkin",
+          "location": "親子賽・預備線後方檢錄區",
+          "partners": [
+            "各隊發號碼衣兼檢錄：宛融(藍)、怡文(黃)、佩怡(紫)、佩娟(橘)"
+          ],
+          "notes": [
+            "確認藍、黃、紫、橘四隊所有參賽人員名單，與發號碼衣老師核對各隊報到狀況（僅學生穿號碼衣）。",
+            "負責聯絡未到人員：若有缺少，立即請大會廣播或打電話聯絡，確認到齊後整隊帶至預備線後方。"
+          ]
+        },
+        "run50": {
+          "role": "無排崗（轉場整備）",
+          "isGap": true,
+          "posType": "gap",
+          "location": "移至大隊接力檢錄區（提前準備）",
+          "partners": [
+            "怡伶",
+            "場佈交通錐／道次：杭初"
+          ],
+          "notes": [
+            "11:00–11:20 無 50m 排崗，提前前往大隊接力檢錄區整備名冊與號碼衣。"
+          ]
+        },
+        "relay": {
+          "role": "檢錄裁判",
+          "posType": "checkin",
+          "location": "大隊接力・檢錄區",
+          "partners": [
+            "怡伶"
+          ],
+          "notes": [
+            "依序檢錄 11:20 三年級、11:30 四年級、11:40 五年級各班 16 棒（女前 8 棒、男後 8 棒），協同小志工核對號碼衣並帶隊進道。",
+            "向選手說明賽制與搶道規則：三、四年級每人跑半圈（第 3 棒搶第 1 道）；五年級每人跑一圈（第 2 棒搶第 1 道）。",
+            "提醒注意事項：須於接力區內傳接棒（不可超區、掉棒須原地撿回）；超車一律從前方選手「右側（外側跑道）」超越，交棒後迅速讓開跑道。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "德榮",
+      "summary": "趣味賽＆親子成績紀錄 → 50m 第 6 道發獎品 → 大隊接力計時",
+      "blocks": {
+        "fun": {
+          "role": "成績紀錄",
+          "posType": "record",
+          "location": "成績紀錄台（終點線旁）",
+          "partners": [
+            "計時：宛融(甲)、怡文(乙)、佩怡(丙)、佩娟(丁)、靖旻(戊)"
+          ],
+          "notes": [
+            "登記各年級甲～戊 5 班碼表時間，加計裁判回報的 +5 秒違規次數。"
+          ]
+        },
+        "family": {
+          "role": "成績紀錄",
+          "posType": "record",
+          "location": "成績紀錄台（親子終點線旁）",
+          "partners": [
+            "計時：靖旻(藍)、依琳(黃)、怡伶(紫)、庭歡(橘)"
+          ],
+          "notes": [
+            "登記藍、黃、紫、橘四隊整隊完賽時間並排定優勝名次。"
+          ]
+        },
+        "run50": {
+          "role": "發獎品（第 6 道）",
+          "posType": "prize",
+          "location": "50m 終點線後方・負責第 6 道",
+          "partners": [
+            "宛融(1道)、怡文(2道)、佩怡(3道)、佩娟(4道)、靖旻(5道)"
+          ],
+          "notes": [
+            "駐守第 6 道終點後方，於 11:00 一年級、11:10 二年級衝線後發放完賽獎品並引導離道。"
+          ]
+        },
+        "relay": {
+          "role": "計時裁判",
+          "posType": "timer",
+          "location": "大隊接力・終點計時台",
+          "partners": [
+            "發令兼終點：杭初"
+          ],
+          "notes": [
+            "聽槍響啟動碼表，記錄 11:20 三年級、11:30 四年級、11:40 五年級各班完賽成績。",
+            "彙整違規扣秒（若有）並產出最終名次。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "怡伶",
+      "summary": "趣味賽折返對側 → 親子紫隊計時 → 50m 空檔轉場 → 大隊接力檢錄",
+      "blocks": {
+        "fun": {
+          "role": "賽道暨折返／對側組",
+          "posType": "turn",
+          "location": "1–5年級：折返點交通錐｜10:10 六年級：B 邊對側交接區",
+          "partners": [
+            "依琳、庭歡"
+          ],
+          "notes": [
+            "1–5 年級看守折返點交通錐與賽道中段，回報 +5 秒違規給紀錄組。",
+            "10:10 六年級改駐守「B 邊對側交接區／預備線」，確認第 24 棒穿號碼衣。"
+          ]
+        },
+        "family": {
+          "role": "起終點暨計時裁判（紫隊）",
+          "posType": "timer",
+          "location": "親子賽・起終點線（負責紫隊）",
+          "partners": [
+            "靖旻(藍)、依琳(黃)、庭歡(橘)"
+          ],
+          "notes": [
+            "負責「紫隊」起終點線監看與碼表計時，第 5 組衝線停錶回報德榮。"
+          ]
+        },
+        "run50": {
+          "role": "無排崗（轉場整備）",
+          "isGap": true,
+          "posType": "gap",
+          "location": "移至大隊接力檢錄區（提前準備）",
+          "partners": [
+            "子毅",
+            "場佈交通錐／道次：杭初"
+          ],
+          "notes": [
+            "11:00–11:20 無 50m 排崗，與子毅提前至大隊接力檢錄區整備名冊與號碼衣。"
+          ]
+        },
+        "relay": {
+          "role": "檢錄裁判",
+          "posType": "checkin",
+          "location": "大隊接力・檢錄區",
+          "partners": [
+            "子毅"
+          ],
+          "notes": [
+            "負責 11:20 三年級、11:30 四年級、11:40 五年級各班 16 棒（女前 8 棒、男後 8 棒）檢錄、核對號碼衣與帶隊進道。",
+            "向選手說明賽制與搶道規則：三、四年級每人跑半圈（第 3 棒搶第 1 道）；五年級每人跑一圈（第 2 棒搶第 1 道）。",
+            "提醒注意事項：須於接力區內傳接棒不可超區（掉棒須原地撿回）；超車一律從前方選手「右側（外側跑道）」超越，交棒後立即讓開跑道。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "杭初",
+      "summary": "趣味賽＆親子器材擺放 → 50m 時段場佈接力交通錐道次 → 大隊接力發令兼終點",
+      "blocks": {
+        "fun": {
+          "role": "器材組（擺放／換場）",
+          "posType": "equip",
+          "location": "大操場器材整備區與戊～甲 5 班賽道（依場次擺放）",
+          "partners": [
+            "子毅",
+            "器材組小志工 9 位"
+          ],
+          "notes": [
+            "統籌 6 場趣味賽器材擺放、換場與回收（注意五年級 5m 折返、六年級 A↔B 雙向無錐、二年級中段每道 4 飛盤）。"
+          ]
+        },
+        "family": {
+          "role": "器材組（擺放／清場）",
+          "posType": "equip",
+          "location": "親子賽・藍黃紫橘 4 隊起點線與 10m 折返點",
+          "partners": [
+            "器材組小志工"
+          ],
+          "notes": [
+            "於藍、黃、紫、橘四隊「起點線」各擺 2 個敏捷圈（共 8 個），於「10m 折返點」每隊擺 1 個交通錐（共 4 個）。",
+            "賽後立即清空跑道器材，備戰 11:00 徑賽。"
+          ]
+        },
+        "run50": {
+          "role": "提前場佈接力（擺交通錐／貼道次）",
+          "posType": "relay_prep",
+          "location": "紫色跑道起跑處／接力區旁草皮側（避開 50m 直道）",
+          "partners": [
+            "接力檢錄提前整備：子毅、怡伶"
+          ],
+          "notes": [
+            "趁 11:00–11:20 一二年級 50m 賽程期間，避開直道前往紫色跑道起跑處／接力區旁草皮側場佈。",
+            "擺放 5 個交通錐並貼妥第 2～6 道次標示，備妥 11:20 大隊接力進道位置（僅放 2～6 道）。"
+          ]
+        },
+        "relay": {
+          "role": "發令兼終點裁判",
+          "posType": "start_finish",
+          "location": "大隊接力・起點發令處 ／ 終點線",
+          "partners": [
+            "計時：德榮"
+          ],
+          "notes": [
+            "擔任三、四、五年級大隊接力鳴槍發令員，並於終點線判定名次順序。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "庭歡",
+      "summary": "趣味賽折返對側 → 親子橘隊計時 → 50m 草皮側秩序 → 大隊接力接力區(二)",
+      "blocks": {
+        "fun": {
+          "role": "賽道暨折返／對側組",
+          "posType": "turn",
+          "location": "1–5年級：折返點交通錐｜10:10 六年級：B 邊對側交接區",
+          "partners": [
+            "怡伶、依琳"
+          ],
+          "notes": [
+            "1–5 年級駐守賽道中段與折返交通錐；六年級改至 B 邊對側交接區執法。",
+            "查核中途違規並即時向紀錄組回報 +5 秒次數。"
+          ]
+        },
+        "family": {
+          "role": "起終點暨計時裁判（橘隊）",
+          "posType": "timer",
+          "location": "親子賽・起終點線（負責橘隊）",
+          "partners": [
+            "靖旻(藍)、依琳(黃)、怡伶(紫)"
+          ],
+          "notes": [
+            "監看「橘隊」交接、跳圈規範與碼表計時，第 5 組完賽停錶回報德榮。"
+          ]
+        },
+        "run50": {
+          "role": "秩序維持（操場草皮側）",
+          "posType": "order",
+          "location": "50m 跑道旁・操場草皮側秩序區",
+          "partners": [
+            "發令：永明、依琳（杭初改場佈接力）"
+          ],
+          "notes": [
+            "於 11:00 一年級、11:10 二年級 50m 跑走期間，負責操場草皮側候場與觀賽秩序。",
+            "防止學生誤闖紫色跑道，並引導完賽學生依序由終點離道返回草皮側。"
+          ]
+        },
+        "relay": {
+          "role": "接力區裁判 (二)",
+          "posType": "relay2",
+          "location": "大隊接力・接力區 (二)",
+          "partners": [
+            "永明"
+          ],
+          "notes": [
+            "與永明共同執法接力區 (二)，監督三、四、五年級交接不超區、跑道暢通。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "依琳",
+      "summary": "趣味賽折返對側 → 親子黃隊計時 → 50m 發令 → 大隊接力接力區(一)",
+      "blocks": {
+        "fun": {
+          "role": "賽道暨折返／對側組",
+          "posType": "turn",
+          "location": "1–5年級：折返點交通錐｜10:10 六年級：B 邊對側交接區",
+          "partners": [
+            "怡伶、庭歡"
+          ],
+          "notes": [
+            "1–5 年級看守折返點交通錐與賽道違規；六年級改駐守 B 邊對側交接區。",
+            "協助確認 B 邊最後一棒穿妥號碼衣與預備線秩序。"
+          ]
+        },
+        "family": {
+          "role": "起終點暨計時裁判（黃隊）",
+          "posType": "timer",
+          "location": "親子賽・起終點線（負責黃隊）",
+          "partners": [
+            "靖旻(藍)、怡伶(紫)、庭歡(橘)"
+          ],
+          "notes": [
+            "負責「黃隊」起終點監看與碼表計時，第 5 組衝線後將成績報給德榮。"
+          ]
+        },
+        "run50": {
+          "role": "主持發令",
+          "posType": "host",
+          "location": "六道紫色跑道・50m 起跑線",
+          "partners": [
+            "永明"
+          ],
+          "notes": [
+            "與永明共同主持 11:00 一年級、11:10 二年級 50 公尺跑走發令。"
+          ]
+        },
+        "relay": {
+          "role": "接力區裁判 (一)",
+          "posType": "relay1",
+          "location": "大隊接力・接力區 (一)",
+          "partners": [
+            "佩怡"
+          ],
+          "notes": [
+            "與佩怡駐守接力區 (一)，督導三、四、五年級接棒區交接與搶道前後秩序。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "宛融",
+      "summary": "趣味賽甲班計時 → 親子藍隊發號碼衣檢錄獎品 → 50m 第 1 道發獎品 → 舞台前彎道攝影",
+      "blocks": {
+        "fun": {
+          "role": "起終點暨計時裁判（甲班）",
+          "posType": "timer",
+          "location": "起終點線・負責「甲班」賽道（六年級站 A 邊）",
+          "partners": [
+            "怡文(乙)、佩怡(丙)、佩娟(丁)、靖旻(戊)"
+          ],
+          "notes": [
+            "負責甲班賽道：看守預備線與起終點交接區（抓越線 +5 秒），確認最後一棒穿號碼衣衝線停錶回報德榮。"
+          ]
+        },
+        "family": {
+          "role": "發號碼衣兼檢錄／發獎品（藍隊）",
+          "posType": "prize",
+          "location": "親子賽・號碼衣／獎品發放區（負責藍隊）",
+          "partners": [
+            "總檢錄：子毅",
+            "同組：怡文(黃)、佩怡(紫)、佩娟(橘)"
+          ],
+          "notes": [
+            "賽前發放「藍隊」號碼衣並順便檢錄該隊親子人員（只要學生穿號碼衣即可，家長免穿）；若有未到請回報子毅廣播或電聯。",
+            "賽後發放「藍隊」親子完賽獎品並回收號碼衣。"
+          ]
+        },
+        "run50": {
+          "role": "發獎品（第 1 道）",
+          "posType": "prize",
+          "location": "50m 終點線後方・負責第 1 道",
+          "partners": [
+            "怡文(2道)、佩怡(3道)、佩娟(4道)、靖旻(5道)、德榮(6道)"
+          ],
+          "notes": [
+            "駐守第 1 道終點後方，於 11:00 一年級、11:10 二年級完賽衝線後發放獎品。"
+          ]
+        },
+        "relay": {
+          "role": "彎道攝影裁判（舞台前・攝影）",
+          "posType": "curve_stage",
+          "location": "單數棒傳雙數棒彎道（舞台前）・負責攝影",
+          "partners": [
+            "怡文（同彎道・舉旗及記錄）",
+            "翹翹板前：佩娟、靖旻"
+          ],
+          "notes": [
+            "駐守「單數棒傳雙數棒彎道（舞台前）」全程攝影，記錄三、四、五年級搶道切入、右側超車與界線狀況（由怡文負責舉旗及記錄）。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "怡文",
+      "summary": "趣味賽乙班計時 → 親子黃隊發號碼衣檢錄獎品 → 50m 第 2 道發獎品 → 舞台前彎道舉旗記錄",
+      "blocks": {
+        "fun": {
+          "role": "起終點暨計時裁判（乙班）",
+          "posType": "timer",
+          "location": "起終點線・負責「乙班」賽道（六年級站 A 邊）",
+          "partners": [
+            "宛融(甲)、佩怡(丙)、佩娟(丁)、靖旻(戊)"
+          ],
+          "notes": [
+            "負責乙班賽道：看守預備線與交接區（抓越線 +5 秒），最後一棒穿號碼衣通過起終點線停錶報給德榮。"
+          ]
+        },
+        "family": {
+          "role": "發號碼衣兼檢錄／發獎品（黃隊）",
+          "posType": "prize",
+          "location": "親子賽・號碼衣／獎品發放區（負責黃隊）",
+          "partners": [
+            "總檢錄：子毅",
+            "同組：宛融(藍)、佩怡(紫)、佩娟(橘)"
+          ],
+          "notes": [
+            "賽前發放「黃隊」號碼衣並順便檢錄該隊親子人員（只要學生穿號碼衣即可，家長免穿）；若有未到請回報子毅廣播或電聯。",
+            "賽後發放「黃隊」親子完賽獎品並回收號碼衣。"
+          ]
+        },
+        "run50": {
+          "role": "發獎品（第 2 道）",
+          "posType": "prize",
+          "location": "50m 終點線後方・負責第 2 道",
+          "partners": [
+            "宛融(1道)、佩怡(3道)、佩娟(4道)、靖旻(5道)、德榮(6道)"
+          ],
+          "notes": [
+            "駐守第 2 道終點後方，為一、二年級衝線小朋友發放獎品。"
+          ]
+        },
+        "relay": {
+          "role": "彎道攝影裁判（舞台前・舉旗及記錄）",
+          "posType": "curve_stage",
+          "location": "單數棒傳雙數棒彎道（舞台前）・負責舉旗及記錄",
+          "partners": [
+            "宛融（同彎道・攝影）",
+            "翹翹板前：佩娟、靖旻"
+          ],
+          "notes": [
+            "駐守「單數棒傳雙數棒彎道（舞台前）」負責舉旗示意與違規記錄，配合宛融攝影覆核搶道、超車與有無踩線狀況。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "佩怡",
+      "summary": "趣味賽丙班計時 → 親子紫隊發號碼衣檢錄獎品 → 50m 第 3 道發獎品 → 接力區(一)",
+      "blocks": {
+        "fun": {
+          "role": "起終點暨計時裁判（丙班）",
+          "posType": "timer",
+          "location": "起終點線・負責「丙班」賽道（六年級站 A 邊）",
+          "partners": [
+            "宛融(甲)、怡文(乙)、佩娟(丁)、靖旻(戊)"
+          ],
+          "notes": [
+            "負責丙班賽道：看守起終點交接與碼表計時（抓越線 +5 秒），最後一棒穿號碼衣過線停錶回報德榮。"
+          ]
+        },
+        "family": {
+          "role": "發號碼衣兼檢錄／發獎品（紫隊）",
+          "posType": "prize",
+          "location": "親子賽・號碼衣／獎品發放區（負責紫隊）",
+          "partners": [
+            "總檢錄：子毅",
+            "同組：宛融(藍)、怡文(黃)、佩娟(橘)"
+          ],
+          "notes": [
+            "賽前發放「紫隊」號碼衣並順便檢錄該隊親子人員（只要學生穿號碼衣即可，家長免穿）；若有未到請回報子毅廣播或電聯。",
+            "賽後發放「紫隊」親子完賽獎品並清點回收號碼衣。"
+          ]
+        },
+        "run50": {
+          "role": "發獎品（第 3 道）",
+          "posType": "prize",
+          "location": "50m 終點線後方・負責第 3 道",
+          "partners": [
+            "宛融(1道)、怡文(2道)、佩娟(4道)、靖旻(5道)、德榮(6道)"
+          ],
+          "notes": [
+            "駐守第 3 道終點後方，負責 50m 終點獎品發放（11:00 一年級、11:10 二年級）。"
+          ]
+        },
+        "relay": {
+          "role": "接力區裁判 (一)",
+          "posType": "relay1",
+          "location": "大隊接力・接力區 (一)",
+          "partners": [
+            "依琳"
+          ],
+          "notes": [
+            "50m 結束後轉往「接力區 (一)」與依琳會合，執法三至五年級接棒區交接。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "佩娟",
+      "summary": "趣味賽丁班計時 → 親子橘隊發號碼衣檢錄獎品 → 50m 第 4 道發獎品 → 翹翹板前彎道攝影",
+      "blocks": {
+        "fun": {
+          "role": "起終點暨計時裁判（丁班）",
+          "posType": "timer",
+          "location": "起終點線・負責「丁班」賽道（六年級站 A 邊）",
+          "partners": [
+            "宛融(甲)、怡文(乙)、佩怡(丙)、靖旻(戊)"
+          ],
+          "notes": [
+            "負責丁班賽道：看守起終點線與預備線秩序（抓越線 +5 秒），最後一棒穿號碼衣過線停錶報德榮。"
+          ]
+        },
+        "family": {
+          "role": "發號碼衣兼檢錄／發獎品（橘隊）",
+          "posType": "prize",
+          "location": "親子賽・號碼衣／獎品發放區（負責橘隊）",
+          "partners": [
+            "總檢錄：子毅",
+            "同組：宛融(藍)、怡文(黃)、佩怡(紫)"
+          ],
+          "notes": [
+            "賽前發放「橘隊」號碼衣並順便檢錄該隊親子人員（只要學生穿號碼衣即可，家長免穿）；若有未到請回報子毅廣播或電聯。",
+            "賽後發送「橘隊」親子完賽獎品並收回號碼衣。"
+          ]
+        },
+        "run50": {
+          "role": "發獎品（第 4 道）",
+          "posType": "prize",
+          "location": "50m 終點線後方・負責第 4 道",
+          "partners": [
+            "宛融(1道)、怡文(2道)、佩怡(3道)、靖旻(5道)、德榮(6道)"
+          ],
+          "notes": [
+            "駐守第 4 道終點後方，為一年級與二年級完賽學生發放獎品。"
+          ]
+        },
+        "relay": {
+          "role": "彎道攝影裁判（翹翹板前・攝影）",
+          "posType": "curve_seesaw",
+          "location": "雙數棒傳單數棒彎道（翹翹板前）・負責攝影",
+          "partners": [
+            "靖旻（同彎道・舉旗及記錄）",
+            "舞台前：宛融、怡文"
+          ],
+          "notes": [
+            "駐守「雙數棒傳單數棒彎道（翹翹板前）」全程攝影紀錄，聚焦搶道線與右側超車是否合規（由靖旻負責舉旗及記錄）。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "靖旻",
+      "summary": "趣味賽戊班計時 → 親子藍隊計時 → 50m 第 5 道發獎品 → 翹翹板前彎道舉旗記錄",
+      "blocks": {
+        "fun": {
+          "role": "起終點暨計時裁判（戊班）",
+          "posType": "timer",
+          "location": "起終點線・負責「戊班」賽道（六年級站 A 邊）",
+          "partners": [
+            "宛融(甲)、怡文(乙)、佩怡(丙)、佩娟(丁)"
+          ],
+          "notes": [
+            "負責戊班賽道：看守起終點交接與計時（抓越線 +5 秒），最後一棒穿號碼衣過線停錶報給德榮。"
+          ]
+        },
+        "family": {
+          "role": "起終點暨計時裁判（藍隊）",
+          "posType": "timer",
+          "location": "親子賽・起終點線（負責藍隊）",
+          "partners": [
+            "依琳(黃)、怡伶(紫)、庭歡(橘)"
+          ],
+          "notes": [
+            "親子賽改任「藍隊」計時裁判（非發獎品），監看起終點交接與計時並回報德榮。"
+          ]
+        },
+        "run50": {
+          "role": "發獎品（第 5 道）",
+          "posType": "prize",
+          "location": "50m 終點線後方・負責第 5 道",
+          "partners": [
+            "宛融(1道)、怡文(2道)、佩怡(3道)、佩娟(4道)、德榮(6道)"
+          ],
+          "notes": [
+            "駐守第 5 道終點後方，於 11:00 一年級與 11:10 二年級完賽後發放獎品。"
+          ]
+        },
+        "relay": {
+          "role": "彎道攝影裁判（翹翹板前・舉旗及記錄）",
+          "posType": "curve_seesaw",
+          "location": "雙數棒傳單數棒彎道（翹翹板前）・負責舉旗及記錄",
+          "partners": [
+            "佩娟（同彎道・攝影）",
+            "舞台前：宛融、怡文"
+          ],
+          "notes": [
+            "駐守「雙數棒傳單數棒彎道（翹翹板前）」負責舉旗示意與違規記錄，配合佩娟攝影覆核搶道與跑道界線狀況。"
+          ]
+        }
+      }
+    }
+  ]
+};
+
+(function () {
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const STORAGE_KEY = 'dcps71_staff_checks_v2';
+  let checkState = {};
+  try {
+    checkState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+  } catch (_) {
+    checkState = {};
+  }
+
+  function saveCheckState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkState));
+    } catch (_) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('is-show'), 2400);
+  }
+
+  /* 全場總覽用的詳細規則動線 SVG（日系繪本平塗配色） */
+  function buildCourseSvg(item) {
+    const dist = item.distance || '';
+    if (item.layoutType === 'twoway') {
+      return '<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
+        '<rect x="4" y="4" width="532" height="112" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<rect x="76" y="18" width="52" height="82" fill="#EDF6FA"/>' +
+        '<rect x="412" y="18" width="52" height="82" fill="#EDF6FA"/>' +
+        '<line x1="76" y1="16" x2="76" y2="102" stroke="#635D5B" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<line x1="128" y1="16" x2="128" y2="102" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<line x1="412" y1="16" x2="412" y2="102" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<line x1="464" y1="16" x2="464" y2="102" stroke="#635D5B" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="40" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#635D5B">蹲下等待</text>' +
+        '<text x="76" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#635D5B">預備線</text>' +
+        '<text x="102" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">交接區</text>' +
+        '<text x="128" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">A 邊起點線</text>' +
+        '<text x="412" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">B 邊起點線</text>' +
+        '<text x="438" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">交接區</text>' +
+        '<text x="464" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#635D5B">預備線</text>' +
+        '<text x="500" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#635D5B">蹲下等待</text>' +
+        '<line x1="146" y1="45" x2="394" y2="45" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="396,45 384,38 384,52" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<line x1="394" y1="68" x2="146" y2="68" stroke="#A8D3E6" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="144,68 156,61 156,75" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="270" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#3E3A39">↔ ' + esc(dist) + '</text>' +
+      '</svg>';
+    }
+    if (item.layoutType === 'family_roundtrip') {
+      return '<svg viewBox="0 0 540 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
+        '<rect x="4" y="4" width="532" height="124" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<rect x="86" y="18" width="60" height="92" fill="#F1F8EC"/>' +
+        '<line x1="86" y1="16" x2="86" y2="112" stroke="#635D5B" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<line x1="146" y1="16" x2="146" y2="112" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<line x1="468" y1="16" x2="468" y2="112" stroke="#3E3A39" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<polygon points="468,46 456,78 480,78" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>' +
+        '<text x="44" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#635D5B">蹲下等待</text>' +
+        '<text x="86" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#635D5B">預備線</text>' +
+        '<text x="116" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">親子交接</text>' +
+        '<text x="146" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">起點線</text>' +
+        '<text x="468" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">觸碰折返錐</text>' +
+        '<circle cx="176" cy="43" r="10" fill="#FEF7E3" stroke="#3E3A39" stroke-width="2.2"/>' +
+        '<circle cx="202" cy="43" r="10" fill="#FEF7E3" stroke="#3E3A39" stroke-width="2.2"/>' +
+        '<line x1="218" y1="43" x2="444" y2="43" stroke="#A8D3E6" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="446,43 434,36 434,50" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="330" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">去程：家長移敏捷圈・孩子雙腳跳進圈</text>' +
+        '<line x1="444" y1="74" x2="164" y2="74" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="162,74 174,67 174,81" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="307" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">回程：孩子移敏捷圈・家長雙腳跳進圈</text>' +
+        '<text x="307" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3E3A39">⇄ 10 公尺折返（藍・黃・紫・橘四隊）</text>' +
+      '</svg>';
+    }
+    return '<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
+      '<rect x="4" y="4" width="532" height="112" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
+      '<rect x="86" y="18" width="60" height="82" fill="#EDF6FA"/>' +
+      '<line x1="86" y1="16" x2="86" y2="102" stroke="#635D5B" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<line x1="146" y1="16" x2="146" y2="102" stroke="#3E3A39" stroke-width="2.5"/>' +
+      '<line x1="468" y1="16" x2="468" y2="102" stroke="#3E3A39" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<polygon points="468,42 456,74 480,74" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>' +
+      '<text x="44" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#635D5B">蹲下等待</text>' +
+      '<text x="86" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#635D5B">預備線</text>' +
+      '<text x="116" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">交接區</text>' +
+      '<text x="146" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">起點線</text>' +
+      '<text x="468" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">折返交通錐</text>' +
+      '<line x1="164" y1="45" x2="444" y2="45" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="446,45 434,38 434,52" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
+      '<line x1="444" y1="68" x2="164" y2="68" stroke="#A8D3E6" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="162,68 174,61 174,75" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/>' +
+      '<text x="307" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#3E3A39">⇄ ' + esc(dist) + '</text>' +
+    '</svg>';
+  }
+
+  function buildRelaySvg() {
+    return '<svg viewBox="0 0 540 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大隊接力六道紫色跑道與搶道規則圖">' +
+      '<rect x="4" y="4" width="532" height="134" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
+      '<rect x="24" y="28" width="492" height="72" rx="36" fill="#DFD3F0" stroke="#3E3A39" stroke-width="2.5"/>' +
+      '<rect x="52" y="46" width="436" height="36" rx="18" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2"/>' +
+      '<rect x="76" y="24" width="66" height="24" rx="8" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.8"/>' +
+      '<text x="109" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">接力區(一)</text>' +
+      '<rect x="398" y="78" width="66" height="24" rx="8" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.8"/>' +
+      '<text x="431" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">接力區(二)</text>' +
+      '<line x1="250" y1="28" x2="250" y2="46" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="3 2"/>' +
+      '<text x="238" y="20" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3E3A39">搶道線（中第3棒／五第2棒搶1道）</text>' +
+      '<rect x="384" y="7" width="144" height="19" rx="9" fill="#F2A497" stroke="#3E3A39" stroke-width="1.8"/>' +
+      '<text x="456" y="20" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3E3A39">舞台前彎道（單→雙棒）</text>' +
+      '<rect x="12" y="103" width="152" height="19" rx="9" fill="#F2A497" stroke="#3E3A39" stroke-width="1.8"/>' +
+      '<text x="88" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3E3A39">翹翹板前彎道（雙→單棒）</text>' +
+      '<text x="270" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3E3A39">六道紫色跑道・女前8棒 / 男後8棒</text>' +
+      '<text x="270" y="131" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">⚡ 超車一律從前方選手「右側（外側跑道）」加速超越</text>' +
+    '</svg>';
+  }
+
+  /* 個人分頁專用：各場次操場站位亮點 SVG 小圖（繪本粗線平塗風） */
+  function zoneBox(x, y, w, h, label, active, sub) {
+    const fill = active ? '#F2A497' : '#FFFCF6';
+    const stroke = '#3E3A39';
+    const sw = active ? '2.5' : '1.6';
+    const textFill = active ? '#3E3A39' : '#635D5B';
+    const pulse = active
+      ? '<rect x="' + (x - 3) + '" y="' + (y - 3) + '" width="' + (w + 6) + '" height="' + (h + 6) + '" rx="11" fill="none" stroke="#3E3A39" stroke-width="1.8" stroke-dasharray="4 3"/>'
+      : '';
+    const subHtml = sub
+      ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 12) + '" text-anchor="middle" font-size="9" font-weight="700" fill="' + textFill + '">' + esc(sub) + '</text>'
+      : '';
+    const mainY = sub ? (y + h / 2 - 1) : (y + h / 2 + 4);
+    return pulse +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + mainY + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + textFill + '">' + esc(label) + '</text>' +
+      subHtml;
+  }
+
+  const FUN_EQUIP_PLACE = {
+    fun_g3: {
+      tab: '三｜巾球',
+      laneStart: '排球+毛巾',
+      midNote: '',
+      distLabel: '10m 折返',
+      placement: '起點交接區每道放「排球×1＋班級自備毛巾×1」；10m 折返線每道擺「交通錐×1」；號碼衣×5 交最後一組、碼表×5 交計時裁判。'
+    },
+    fun_g4: {
+      tab: '四｜罐罐',
+      laneStart: '易開罐×3',
+      midNote: '',
+      distLabel: '10m 折返',
+      placement: '起點交接區每道放「易開罐×3」（共 15 個）；10m 折返線每道擺「交通錐×1」；號碼衣×5 交最後一組、碼表×5 交計時裁判。'
+    },
+    fun_g5: {
+      tab: '五｜躍進(5m)',
+      laneStart: '巧拼×2',
+      midNote: '5m',
+      distLabel: '5m 折返（縮短）',
+      placement: '起點交接區每道放「巧拼×2」（共 10 塊）；⚠️ 距離縮短為 5 公尺，5m 折返線每道擺「交通錐×1」；號碼衣×5 交最後一位、碼表×5 交裁判。'
+    },
+    fun_g6: {
+      tab: '六｜呼拉圈',
+      laneStart: '呼拉圈×1',
+      midNote: 'twoway',
+      distLabel: '10m A↔B 雙向',
+      placement: 'A 邊起點每道放「呼拉圈×1」（共 5 個）；B 邊第 24 棒穿「號碼衣×1」；碼錶×5 交 A 邊裁判（兩端皆設預備線，免擺交通錐）。'
+    },
+    fun_g2: {
+      tab: '二｜粒粒(飛盤)',
+      laneStart: '水桶+4球',
+      midNote: 'frisbee',
+      distLabel: '10m 折返',
+      placement: '起點每道放「班級水桶×1（內裝樂樂棒球×4）」；賽道中段每道等距擺「飛盤×4」（共 20 個）；10m 折返線每道擺「交通錐×1」。'
+    },
+    fun_g1: {
+      tab: '一｜搬豆',
+      laneStart: '排球×1',
+      midNote: '',
+      distLabel: '10m 折返',
+      placement: '起點交接區每道放「排球×1」（共 5 顆）；10m 折返線每道擺「交通錐×1」；號碼衣×5 交最後一組、碼表×5 交計時裁判。'
+    }
+  };
+
+  function buildFunEquipSvg(fr) {
+    const cfg = FUN_EQUIP_PLACE[fr.id];
+    const lanes = ['戊班', '丁班', '丙班', '乙班', '甲班'];
+    const isTwoWay = cfg.midNote === 'twoway';
+    const isFiveM = cfg.midNote === '5m';
+    const isFrisbee = cfg.midNote === 'frisbee';
+    const coneX = isFiveM ? 242 : 316;
+
+    let rowsHtml = '';
+    lanes.forEach((lname, idx) => {
+      const y = 40 + idx * 26;
+      const cy = y + 10;
+      rowsHtml += '<rect x="6" y="' + y + '" width="34" height="20" rx="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="23" y="' + (y + 14) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3E3A39">' + lname + '</text>' +
+        '<rect x="44" y="' + y + '" width="308" height="20" rx="6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<rect x="64" y="' + y + '" width="46" height="20" fill="#EDF6FA"/>' +
+        '<text x="116" y="' + (y + 13) + '" font-size="8.5" font-weight="800" fill="#3E3A39">' + esc(cfg.laneStart) + '</text>';
+
+      if (isFrisbee) {
+        [176, 204, 232, 260].forEach(fx => {
+          rowsHtml += '<circle cx="' + fx + '" cy="' + cy + '" r="5.5" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.5"/>';
+        });
+      }
+
+      if (isTwoWay) {
+        rowsHtml += '<rect x="274" y="' + y + '" width="44" height="20" fill="#FEF7E3"/>' +
+          '<text x="296" y="' + (y + 13) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#3E3A39">24棒號碼衣</text>';
+      } else {
+        rowsHtml += '<polygon points="' + coneX + ',' + (y + 3) + ' ' + (coneX - 6) + ',' + (y + 17) + ' ' + (coneX + 6) + ',' + (y + 17) + '" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>';
+      }
+    });
+
+    const rightHeader = isTwoWay ? 'B邊起點/預備' : (isFiveM ? '5m 折返錐' : '10m 折返錐');
+    const rightLine = isTwoWay
+      ? '<line x1="274" y1="36" x2="274" y2="168" stroke="#3E3A39" stroke-width="2"/><line x1="318" y1="36" x2="318" y2="168" stroke="#635D5B" stroke-width="1.5" stroke-dasharray="3 2"/>'
+      : '<line x1="' + coneX + '" y1="36" x2="' + coneX + '" y2="168" stroke="#3E3A39" stroke-width="1.8" stroke-dasharray="3 2"/>';
+
+    const midBanner = isFrisbee
+      ? '<text x="218" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">中段每道4飛盤(共20)</text>'
+      : (isFiveM
+        ? '<text x="176" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">⚠️ 縮短為 5 公尺折返</text>'
+        : (isTwoWay
+          ? '<text x="196" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">A↔B 雙向 10m（免放交通錐）</text>'
+          : ''));
+
+    return '<svg viewBox="0 0 360 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(fr.gradeLabel + fr.title) + '器材擺放圖">' +
+      '<rect x="2" y="2" width="356" height="194" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+      '<rect x="6" y="6" width="348" height="20" rx="8" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.6"/>' +
+      '<text x="180" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3E3A39">' + esc(fr.time + ' ' + fr.gradeLabel + '《' + fr.title + '》｜' + cfg.distLabel) + '</text>' +
+      '<text x="64" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#635D5B">預備線</text>' +
+      '<text x="110" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">' + (isTwoWay ? 'A邊起點' : '起點線') + '</text>' +
+      midBanner +
+      '<text x="' + (isTwoWay ? 296 : coneX) + '" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">' + rightHeader + '</text>' +
+      rowsHtml +
+      '<line x1="64" y1="36" x2="64" y2="168" stroke="#635D5B" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+      '<line x1="110" y1="36" x2="110" y2="168" stroke="#3E3A39" stroke-width="2"/>' +
+      rightLine +
+      '<rect x="6" y="172" width="348" height="20" rx="8" fill="#FEF7E3" stroke="#3E3A39" stroke-width="1.5"/>' +
+      '<text x="180" y="185" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">⏱ 碼表×5 交起終點裁判 ｜ 🎽 號碼衣×5 交各道最後一棒</text>' +
+    '</svg>';
+  }
+
+  function buildFamilyEquipSvg() {
+    const teams = [
+      { name: '藍隊', bg: '#A8D3E6', bd: '#3E3A39', fg: '#3E3A39' },
+      { name: '黃隊', bg: '#F6D27A', bd: '#3E3A39', fg: '#3E3A39' },
+      { name: '紫隊', bg: '#DFD3F0', bd: '#3E3A39', fg: '#3E3A39' },
+      { name: '橘隊', bg: '#F2A497', bd: '#3E3A39', fg: '#3E3A39' }
+    ];
+    let rowsHtml = '';
+    teams.forEach((t, idx) => {
+      const y = 40 + idx * 28;
+      const cy = y + 11;
+      rowsHtml += '<rect x="6" y="' + y + '" width="36" height="22" rx="7" fill="' + t.bg + '" stroke="' + t.bd + '" stroke-width="1.5"/>' +
+        '<text x="24" y="' + (y + 15) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + t.fg + '">' + t.name + '</text>' +
+        '<rect x="46" y="' + y + '" width="306" height="22" rx="6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<rect x="70" y="' + y + '" width="48" height="22" fill="#F1F8EC"/>' +
+        '<circle cx="132" cy="' + cy + '" r="6" fill="#FEF7E3" stroke="#3E3A39" stroke-width="1.8"/>' +
+        '<circle cx="148" cy="' + cy + '" r="6" fill="#FEF7E3" stroke="#3E3A39" stroke-width="1.8"/>' +
+        '<text x="192" y="' + (y + 14.5) + '" font-size="8.5" font-weight="800" fill="#3E3A39">起點擺敏捷圈×2</text>' +
+        '<polygon points="316,' + (y + 3) + ' 309,' + (y + 18) + ' 323,' + (y + 18) + '" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="339" y="' + (y + 14.5) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#3E3A39">1錐</text>';
+    });
+    return '<svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="親子圈力衝刺器材擺放圖">' +
+      '<rect x="2" y="2" width="356" height="172" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+      '<rect x="6" y="6" width="348" height="20" rx="8" fill="#B9DAA5" stroke="#3E3A39" stroke-width="1.6"/>' +
+      '<text x="180" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3E3A39">10:40 親子《圈力衝刺》4 隊器材擺放圖（10 公尺折返）</text>' +
+      '<text x="70" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#635D5B">預備線</text>' +
+      '<text x="118" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">起點線(敏捷圈×8)</text>' +
+      '<text x="316" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">10m 折返點(錐×4)</text>' +
+      rowsHtml +
+      '<line x1="70" y1="36" x2="70" y2="148" stroke="#635D5B" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+      '<line x1="118" y1="36" x2="118" y2="148" stroke="#3E3A39" stroke-width="2"/>' +
+      '<line x1="316" y1="36" x2="316" y2="148" stroke="#3E3A39" stroke-width="1.8" stroke-dasharray="3 2"/>' +
+      '<rect x="6" y="152" width="348" height="19" rx="8" fill="#F1F8EC" stroke="#3E3A39" stroke-width="1.5"/>' +
+      '<text x="180" y="164.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#3E3A39">總量：敏捷圈×8（每隊2個）＋交通錐×4（每隊折返點1個）｜僅學生穿號碼衣</text>' +
+    '</svg>';
+  }
+
+  function buildEquipWidgetHtml(blockKey) {
+    if (blockKey === 'fun') {
+      const tabsHtml = GUIDE_DATA.funRaces.map((fr, idx) => {
+        const cfg = FUN_EQUIP_PLACE[fr.id];
+        return '<button type="button" class="equip-tab-btn" data-equip-target="' + esc(fr.id) + '" aria-pressed="' + String(idx === 0) + '">' + esc(cfg.tab) + '</button>';
+      }).join('');
+
+      const panelsHtml = GUIDE_DATA.funRaces.map((fr, idx) => {
+        const cfg = FUN_EQUIP_PLACE[fr.id];
+        const eqTags = fr.equipment.map(eq => '<span class="equip-mini-tag">🧰 ' + esc(eq) + '</span>').join('');
+        return '<div data-equip-panel="' + esc(fr.id) + '"' + (idx === 0 ? '' : ' hidden') + '>' +
+          '<div class="equip-mini-tags">' + eqTags + '</div>' +
+          '<div class="equip-place-note">📌 ' + esc(cfg.placement) + '</div>' +
+          buildFunEquipSvg(fr) +
+        '</div>';
+      }).join('');
+
+      const printList = GUIDE_DATA.funRaces.map(fr => {
+        const cfg = FUN_EQUIP_PLACE[fr.id];
+        return '<div>• <strong>' + esc(fr.time + ' ' + fr.gradeLabel + '《' + fr.title + '》') + '</strong>：' + esc(fr.equipment.join('、')) + '｜' + esc(cfg.placement) + '</div>';
+      }).join('');
+
+      return '<div class="pos-map-box" data-equip-widget>' +
+        '<div class="pos-map-cap"><span>🧰 各項目器材與 5 道擺放位置圖</span><span class="pos-map-legend">點選年級切換</span></div>' +
+        '<div class="equip-tabs" role="group" aria-label="趣味競賽年級器材切換">' + tabsHtml + '</div>' +
+        panelsHtml +
+        '<div class="equip-print-summary"><strong>全 6 場器材總表：</strong>' + printList + '</div>' +
+      '</div>';
+    }
+    if (blockKey === 'family') {
+      return '<div class="pos-map-box">' +
+        '<div class="pos-map-cap"><span>🧰 親子賽器材與 4 隊擺放位置圖</span><span class="pos-map-legend">4 隊並列</span></div>' +
+        '<div class="equip-mini-tags">' +
+          '<span class="equip-mini-tag">🧰 敏捷圈 ×8（每隊 2 個）</span>' +
+          '<span class="equip-mini-tag">🧰 交通錐 ×4（每隊 1 個）</span>' +
+          '<span class="equip-mini-tag">🧰 藍黃紫橘學生號碼衣／獎品</span>' +
+        '</div>' +
+        '<div class="equip-place-note">📌 每隊「起點線」放 2 個敏捷圈，「10m 折返點」放 1 個交通錐。</div>' +
+        buildFamilyEquipSvg() +
+      '</div>';
+    }
+    /* run50 relay_prep */
+    return '<div class="pos-map-box">' +
+      '<div class="pos-map-cap"><span>🧰 大隊接力提前場佈位置圖</span><span class="pos-map-legend">■ 珊瑚粉框＝您的位置</span></div>' +
+      '<div class="equip-mini-tags">' +
+        '<span class="equip-mini-tag">🧰 交通錐 ×5（2～6 道）</span>' +
+        '<span class="equip-mini-tag">🧰 2～6 道次貼紙／標示 ×5</span>' +
+      '</div>' +
+      buildPositionSvg('run50', 'relay_prep') +
+    '</div>';
+  }
+
+  function buildPositionSvg(blockKey, posType) {
+    if (blockKey === 'fun') {
+      return '<svg viewBox="0 0 340 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="趣味競賽操場站位圖">' +
+        '<rect x="2" y="2" width="336" height="124" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+        '<rect x="86" y="42" width="168" height="44" rx="8" fill="#EDF6FA" stroke="#3E3A39" stroke-width="1.2"/>' +
+        '<line x1="94" y1="42" x2="94" y2="86" stroke="#3E3A39" stroke-width="2"/>' +
+        '<line x1="246" y1="42" x2="246" y2="86" stroke="#3E3A39" stroke-width="2" stroke-dasharray="3 2"/>' +
+        '<text x="170" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#3E3A39">1–5年級折返 / 6年級A↔B</text>' +
+        zoneBox(10, 8, 92, 28, '發令台', posType === 'host') +
+        zoneBox(124, 8, 92, 28, '成績紀錄台', posType === 'record') +
+        zoneBox(238, 8, 92, 28, '器材整備區', posType === 'equip') +
+        zoneBox(10, 44, 78, 40, '起終點線', posType === 'timer', '6年級A邊') +
+        zoneBox(252, 44, 78, 40, '折返/對側', posType === 'turn', '6年級B邊') +
+        '<text x="170" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#635D5B">預備線在起終點後方・珊瑚粉框為您的站位</text>' +
+      '</svg>';
+    }
+    if (blockKey === 'family') {
+      return '<svg viewBox="0 0 340 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="親子趣味競賽操場站位圖">' +
+        '<rect x="2" y="2" width="336" height="124" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+        '<rect x="96" y="44" width="162" height="40" rx="8" fill="#F1F8EC" stroke="#3E3A39" stroke-width="1.2"/>' +
+        '<text x="177" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#3E3A39">藍・黃・紫・橘 4隊折返</text>' +
+        zoneBox(10, 8, 92, 28, '主持發令', posType === 'host') +
+        zoneBox(124, 8, 92, 28, '成績紀錄台', posType === 'record') +
+        zoneBox(238, 8, 92, 28, '器材區', posType === 'equip') +
+        zoneBox(10, 44, 78, 40, '總檢錄區', posType === 'checkin', '名單/廣播') +
+        zoneBox(100, 92, 114, 28, '起終點計時線', posType === 'timer') +
+        zoneBox(222, 92, 108, 28, '發衣檢錄/獎品', posType === 'prize') +
+      '</svg>';
+    }
+    if (blockKey === 'run50') {
+      if (posType === 'gap') {
+        return '<svg viewBox="0 0 340 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="50m空檔轉場大隊接力檢錄圖">' +
+          '<rect x="2" y="2" width="336" height="124" rx="14" fill="#FEF7E3" stroke="#3E3A39" stroke-width="2.2"/>' +
+          '<rect x="14" y="18" width="144" height="58" rx="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<text x="86" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#635D5B">50m 直道跑走</text>' +
+          '<text x="86" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#635D5B">此區間無排崗</text>' +
+          '<line x1="164" y1="47" x2="196" y2="47" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>' +
+          '<polygon points="196,47 186,41 186,53" fill="#3E3A39"/>' +
+          zoneBox(202, 16, 124, 62, '大隊接力檢錄區', true, '提前備名冊／號碼衣') +
+          '<text x="170" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">利用 11:00–11:20 空檔提前整備接力</text>' +
+        '</svg>';
+      }
+      if (posType === 'relay_prep') {
+        return '<svg viewBox="0 0 340 146" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="50m時段提前場佈大隊接力交通錐與道次圖">' +
+          '<rect x="2" y="2" width="336" height="142" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+          '<rect x="14" y="10" width="312" height="34" rx="9" fill="#DFD3F0" stroke="#3E3A39" stroke-width="1.6" stroke-dasharray="4 2"/>' +
+          '<text x="170" y="31" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">六道紫色跑道・50m 直道（進行中，請避開）</text>' +
+          zoneBox(14, 52, 312, 66, '起跑處／接力區旁草皮側（場佈接力 2～6 道）', true, '擺放 5 個交通錐 ＋ 貼 2～6 道次標示') +
+          '<g transform="translate(45,99)">' +
+            [2,3,4,5,6].map((n, i) => '<rect x="' + (i*52) + '" y="0" width="42" height="14" rx="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.4"/><text x="' + (i*52 + 21) + '" y="10.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">▲' + n + '道</text>').join('') +
+          '</g>' +
+          '<text x="170" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#635D5B">趁 50m 時段提前備妥 11:20 大隊接力道次位置</text>' +
+        '</svg>';
+      }
+      return '<svg viewBox="0 0 340 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="50公尺跑走站位圖">' +
+        '<rect x="2" y="2" width="336" height="140" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+        zoneBox(12, 8, 96, 28, '50m 起跑發令', posType === 'host') +
+        zoneBox(118, 8, 104, 28, '接力場佈(草皮側)', false, '擺錐貼道次') +
+        zoneBox(232, 8, 96, 28, '終點獎品區(6道)', posType === 'prize') +
+        '<rect x="14" y="44" width="312" height="36" rx="9" fill="#DFD3F0" stroke="#3E3A39" stroke-width="2"/>' +
+        '<text x="170" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">六道紫色跑道・50 公尺直道 →</text>' +
+        zoneBox(32, 88, 276, 30, '操場草皮側秩序區', posType === 'order', '維持候場秩序・防止誤闖跑道') +
+        '<text x="170" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#635D5B">11:00 一年級 → 11:10 二年級・珊瑚粉框為您的站位</text>' +
+      '</svg>';
+    }
+    /* relay */
+    return '<svg viewBox="0 0 340 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大隊接力操場站位圖">' +
+      '<rect x="2" y="2" width="336" height="134" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
+      '<rect x="44" y="40" width="252" height="56" rx="28" fill="#DFD3F0" stroke="#3E3A39" stroke-width="2"/>' +
+      '<rect x="68" y="52" width="204" height="32" rx="16" fill="#B9DAA5" stroke="#3E3A39" stroke-width="1.6"/>' +
+      '<text x="170" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#3E3A39">六道紫色跑道</text>' +
+      zoneBox(8, 6, 68, 28, '檢錄區', posType === 'checkin') +
+      zoneBox(84, 6, 86, 28, '接力區 (一)', posType === 'relay1') +
+      zoneBox(178, 6, 154, 28, '舞台前彎道', posType === 'curve_stage', '單數棒傳雙數棒') +
+      zoneBox(8, 102, 108, 28, '翹翹板前彎道', posType === 'curve_seesaw', '雙數棒傳單數棒') +
+      zoneBox(122, 102, 72, 28, '接力區 (二)', posType === 'relay2') +
+      zoneBox(200, 102, 70, 28, '發令／終點', posType === 'start_finish') +
+      zoneBox(276, 102, 56, 28, '計時台', posType === 'timer') +
+    '</svg>';
+  }
+
+  function renderRaceDetailsHtml(races, openFirst) {
+    return races.map((fr, idx) => {
+      const openAttr = openFirst && idx === 0 ? ' open' : '';
+      return '<details class="race-detail"' + openAttr + '>' +
+        '<summary>' +
+          '<span class="summary-left">' +
+            '<span class="badge-time">項目 ' + esc(fr.eventNo) + ' · ' + esc(fr.time) + '</span>' +
+            '<span class="badge-grade">' + esc(fr.gradeLabel) + '</span>' +
+            '<span>' + esc(fr.title) + '</span>' +
+          '</span>' +
+          '<span class="summary-caret"></span>' +
+        '</summary>' +
+        '<div class="race-body">' +
+          '<div class="meta-grid">' +
+            '<div class="meta-box"><strong>👥 參加人數</strong>' + esc(fr.participants) + '</div>' +
+            '<div class="meta-box"><strong>📏 賽道距離</strong>' + esc(fr.distance) + '</div>' +
+            '<div class="meta-box"><strong>⏱️ 成績計算／停錶</strong>' + esc(fr.timingRule) + '</div>' +
+          '</div>' +
+          '<div class="equip-row">' + fr.equipment.map(eq => '<span class="equip-tag">🧰 ' + esc(eq) + '</span>').join('') + '</div>' +
+          '<ol class="rule-ol">' + fr.rules.map(r => '<li>' + esc(r) + '</li>').join('') + '</ol>' +
+          '<div class="penalty-list">' + fr.penalties.map(p => '<div class="penalty-item">⚠️ ' + esc(p) + '</div>').join('') + '</div>' +
+          '<div class="svg-wrap"><div class="svg-cap">📍 場地站位與交接區動線圖</div>' + buildCourseSvg(fr) + '</div>' +
+        '</div>' +
+      '</details>';
+    }).join('');
+  }
+
+  function getStaffProgress(staff) {
+    let total = 0;
+    let done = 0;
+    ['fun', 'family', 'run50', 'relay'].forEach(bKey => {
+      const notes = staff.blocks[bKey].notes || [];
+      notes.forEach((_, idx) => {
+        total += 1;
+        if (checkState[staff.name + ':' + bKey + ':' + idx]) done += 1;
+      });
+    });
+    return { total, done };
+  }
+
+  function updateStaffProgressUI(staffName) {
+    const staff = GUIDE_DATA.staff.find(s => s.name === staffName);
+    if (!staff) return;
+    const { total, done } = getStaffProgress(staff);
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const lbl = document.getElementById('prog-lbl-' + staffName);
+    const bar = document.getElementById('prog-bar-' + staffName);
+    if (lbl) lbl.textContent = '現場確認進度：' + done + ' / ' + total + ' 項（' + pct + '%）';
+    if (bar) bar.style.width = pct + '%';
+    const dot = document.querySelector('#tab-' + staffName + ' .tab-dot');
+    if (dot) dot.classList.toggle('is-done', total > 0 && done === total);
+  }
+
+  function renderChecklist(staffName, blockKey, notes) {
+    return '<ul class="checklist">' + notes.map((txt, idx) => {
+      const id = staffName + ':' + blockKey + ':' + idx;
+      const checked = !!checkState[id];
+      return '<li><label class="check-item' + (checked ? ' is-checked' : '') + '">' +
+        '<input type="checkbox" data-check-id="' + esc(id) + '" data-staff="' + esc(staffName) + '"' + (checked ? ' checked' : '') + '>' +
+        '<span>' + esc(txt) + '</span>' +
+      '</label></li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderOverview() {
+    const mount = document.getElementById('overview-mount');
+    const matrixRows = GUIDE_DATA.staff.map(s => {
+      const b = s.blocks;
+      return '<tr>' +
+        '<th scope="row"><button type="button" class="staff-jump" data-jump-staff="' + esc(s.name) + '">' + esc(s.name) + ' →</button></th>' +
+        '<td><strong>' + esc(b.fun.role) + '</strong><br><small style="color:var(--ink-muted);">📍 ' + esc(b.fun.location) + '</small></td>' +
+        '<td><strong>' + esc(b.family.role) + '</strong><br><small style="color:var(--ink-muted);">📍 ' + esc(b.family.location) + '</small></td>' +
+        '<td>' + (b.run50.isGap ? '<span class="gap-note">無排崗（轉場整備接力）</span>' : '<strong>' + esc(b.run50.role) + '</strong><br><small style="color:var(--ink-muted);">📍 ' + esc(b.run50.location) + '</small>') + '</td>' +
+        '<td><strong>' + esc(b.relay.role) + '</strong><br><small style="color:var(--ink-muted);">📍 ' + esc(b.relay.location) + '</small></td>' +
+      '</tr>';
+    }).join('');
+
+    const allRaces = GUIDE_DATA.funRaces.concat([GUIDE_DATA.familyRace]);
+
+    mount.innerHTML =
+      '<div class="hero-card">' +
+        '<div class="hero-top">' +
+          '<div>' +
+            '<h2 class="staff-name">📋 全場總覽・競賽規則庫與工作分配表</h2>' +
+            '<p class="staff-subtitle">所有趣味競賽、50 公尺跑走與大隊接力規則皆集中於此頁；點擊上方或總表姓名可切換至極簡個人站位分頁。</p>' +
+          '</div>' +
+          '<div class="action-row">' +
+            '<button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 列印總覽</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<section class="section-card">' +
+        '<h3 class="section-title">👥 活動組 12 位師長工作與站位總表（點擊姓名開啟個人分頁）</h3>' +
+        '<div tabindex="0" role="region" aria-label="活動組工作分配總表" class="table-wrapper">' +
+          '<table>' +
+            '<thead><tr>' +
+              '<th>姓名</th>' +
+              '<th>09:40–10:40<br>1–6 年級趣味競賽</th>' +
+              '<th>10:40–11:00<br>親子《圈力衝刺》</th>' +
+              '<th>11:00–11:20<br>1–2 年級 50m 跑走</th>' +
+              '<th>11:20–11:50<br>三至五年級大隊接力</th>' +
+            '</tr></thead>' +
+            '<tbody>' + matrixRows + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="section-card" id="overview-rules-anchor">' +
+        '<div class="section-title">' +
+          '<span>🎪 一～六年級＆親子趣味競賽完整規則（依賽程時間排序）</span>' +
+          '<button type="button" class="btn" data-toggle-all="overview-races">展開／收合全部規則</button>' +
+        '</div>' +
+        '<div class="race-details-list" id="overview-races">' + renderRaceDetailsHtml(allRaces, false) + '</div>' +
+      '</section>' +
+
+      '<section class="section-card">' +
+        '<h3 class="section-title">🏃 一二年級 50 公尺跑走 ＆ 三～五年級大隊接力決賽規則</h3>' +
+        '<div class="track-rules-grid">' +
+          '<div class="meta-box"><strong>⚡ 11:00–11:20｜一、二年級 50 公尺跑走</strong>於六道紫色橡膠跑道 50m 標線直道進行，依第 1–6 道起跑至終點領取獎品後依序離道。</div>' +
+          '<div class="meta-box"><strong>👥 11:20–11:50｜大隊接力棒次編制</strong>每班 16 人：女生 8 人（前 8 棒）、男生 8 人（後 8 棒），前三名班級頒發榮譽錦旗。</div>' +
+          '<div class="meta-box"><strong>📐 搶道與右側超越規則</strong>三、四年級每人跑半圈（第 3 棒搶第 1 道）；五年級每人跑全圈（第 2 棒搶第 1 道）；超車一律從前方選手「右側（外側跑道）」超越。</div>' +
+          '<div class="meta-box"><strong>📋 大隊接力檢錄與注意事項</strong>檢錄組核對各班 16 棒名冊與號碼衣並帶隊進道；傳接棒須於接力區內完成（不可超區、掉棒原地撿回），交棒後迅速離道；彎道分舞台前（單→雙）與翹翹板前（雙→單）各採 1 攝影＋1 舉旗記錄。</div>' +
+        '</div>' +
+        '<div class="svg-wrap"><div class="svg-cap">📍 大隊接力六道紫色跑道、搶道線與接力區示意圖</div>' + buildRelaySvg() + '</div>' +
+      '</section>' +
+
+      '<section class="section-card">' +
+        '<div class="section-title">' +
+          '<span>⏱️ 校慶當日完整 32 項節目程序表</span>' +
+          '<div class="filter-pills" id="sched-filters">' +
+            '<button type="button" class="pill-btn" data-sched-filter="STAFF" aria-pressed="true">僅看活動組執勤時段（12 項）</button>' +
+            '<button type="button" class="pill-btn" data-sched-filter="ALL" aria-pressed="false">顯示全天 32 項程序表</button>' +
+          '</div>' +
+        '</div>' +
+        '<div tabindex="0" role="region" aria-label="校慶當日節目程序表" class="table-wrapper">' +
+          '<table class="sched-table">' +
+            '<thead><tr><th>項次</th><th>時間</th><th>節目名稱</th><th>參加人員</th><th>場地／五力</th></tr></thead>' +
+            '<tbody id="sched-tbody"></tbody>' +
+          '</table>' +
+        '</div>' +
+      '</section>';
+
+    renderScheduleRows('STAFF');
+
+    mount.querySelectorAll('[data-jump-staff]').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.jumpStaff, true));
+    });
+
+    mount.querySelectorAll('[data-sched-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mount.querySelectorAll('[data-sched-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderScheduleRows(btn.dataset.schedFilter);
+      });
+    });
+  }
+
+  function renderScheduleRows(mode) {
+    const tbody = document.getElementById('sched-tbody');
+    if (!tbody) return;
+    const rows = GUIDE_DATA.programSchedule.filter(item => mode === 'ALL' || !!item.block);
+    tbody.innerHTML = rows.map(item => {
+      const cls = item.block ? ' class="is-highlight"' : '';
+      const tag = item.block ? ' ⭐活動組' : '';
+      return '<tr' + cls + '>' +
+        '<th scope="row">' + esc(item.no) + '</th>' +
+        '<td>' + esc(item.time) + '</td>' +
+        '<td><strong>' + esc(item.title) + '</strong></td>' +
+        '<td>' + esc(item.performer) + '</td>' +
+        '<td>' + esc(item.area) + ' · ' + esc(item.power) + tag + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function buildStaffPanel(staff) {
+    const b = staff.blocks;
+    const { total, done } = getStaffProgress(staff);
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    return '<div class="panel-inner">' +
+      '<div class="hero-card">' +
+        '<div class="hero-top">' +
+          '<div class="staff-badge-row">' +
+            '<div class="staff-avatar">' + esc(staff.name.slice(0, 1)) + '</div>' +
+            '<div>' +
+              '<h2 class="staff-name">' + esc(staff.name) + ' 老師｜個人場次站位與工作卡</h2>' +
+              '<p class="staff-subtitle">' + esc(staff.summary) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="action-row">' +
+            '<button type="button" class="btn btn-outline-sky" data-goto-rules>📖 查看全場規則</button>' +
+            '<button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 列印個人小卡</button>' +
+            '<button type="button" class="btn" data-copy-link="' + esc(staff.name) + '">🔗 複製專屬連結</button>' +
+            '<button type="button" class="btn" data-reset-staff="' + esc(staff.name) + '">↺ 重置勾選</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="role-chips">' +
+          '<span class="role-chip">09:40 趣味賽：' + esc(b.fun.role) + '</span>' +
+          '<span class="role-chip is-family">10:40 親子圈力衝刺：' + esc(b.family.role) + '</span>' +
+          '<span class="role-chip ' + (b.run50.isGap ? 'is-gap' : 'is-run50') + '">11:00 50m 跑走：' + esc(b.run50.isGap ? '轉場整備接力' : b.run50.role) + '</span>' +
+          '<span class="role-chip is-relay">11:20 大隊接力：' + esc(b.relay.role) + '</span>' +
+        '</div>' +
+        '<div class="progress-wrap">' +
+          '<span id="prog-lbl-' + esc(staff.name) + '">現場確認進度：' + done + ' / ' + total + ' 項（' + pct + '%）</span>' +
+          '<div class="progress-track"><div class="progress-fill" id="prog-bar-' + esc(staff.name) + '" style="width:' + pct + '%"></div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="timeline">' +
+        /* 1. 一到六年級趣味競賽 */
+        '<article class="task-card">' +
+          '<div class="task-head">' +
+            '<div><span class="task-time">09:40 – 10:40</span><h3 class="task-title">一到六年級趣味競賽（項目 17–22）</h3></div>' +
+            '<span class="task-role-pill">' + esc(b.fun.role) + '</span>' +
+          '</div>' +
+          '<div class="task-grid">' +
+            '<div>' +
+              '<div class="sub-sessions">' +
+                '<span class="sub-pill">09:40 三年級</span>' +
+                '<span class="sub-pill">09:50 四年級</span>' +
+                '<span class="sub-pill">10:00 五年級(5m)</span>' +
+                '<span class="sub-pill is-special">10:10 六年級(A↔B雙向)</span>' +
+                '<span class="sub-pill">10:20 二年級</span>' +
+                '<span class="sub-pill">10:30 一年級</span>' +
+              '</div>' +
+              '<div class="location-banner"><span>📍</span><span>負責位置：' + esc(b.fun.location) + '</span></div>' +
+              '<div class="partners-line">🤝 <strong>同組搭檔：</strong>' + esc(b.fun.partners.join('、')) + '</div>' +
+              renderChecklist(staff.name, 'fun', b.fun.notes) +
+            '</div>' +
+            (b.fun.posType === 'equip'
+              ? buildEquipWidgetHtml('fun')
+              : '<div class="pos-map-box">' +
+                  '<div class="pos-map-cap"><span>🗺️ 場上站位位置</span><span class="pos-map-legend">■ 珊瑚粉框＝您的位置</span></div>' +
+                  buildPositionSvg('fun', b.fun.posType) +
+                '</div>') +
+          '</div>' +
+        '</article>' +
+
+        /* 2. 親子趣味競賽 */
+        '<article class="task-card theme-family">' +
+          '<div class="task-head">' +
+            '<div><span class="task-time">10:40 – 11:00</span><h3 class="task-title">親子趣味競賽《圈力衝刺》（項目 23）</h3></div>' +
+            '<span class="task-role-pill">' + esc(b.family.role) + '</span>' +
+          '</div>' +
+          '<div class="task-grid">' +
+            '<div>' +
+              '<div class="sub-sessions"><span class="sub-pill">藍・黃・紫・橘四隊（每隊 5 組親子）</span></div>' +
+              '<div class="location-banner"><span>📍</span><span>負責位置：' + esc(b.family.location) + '</span></div>' +
+              '<div class="partners-line">🤝 <strong>協作人員：</strong>' + esc(b.family.partners.join('、')) + '</div>' +
+              renderChecklist(staff.name, 'family', b.family.notes) +
+            '</div>' +
+            (b.family.posType === 'equip'
+              ? buildEquipWidgetHtml('family')
+              : '<div class="pos-map-box">' +
+                  '<div class="pos-map-cap"><span>🗺️ 場上站位位置</span><span class="pos-map-legend">■ 珊瑚粉框＝您的位置</span></div>' +
+                  buildPositionSvg('family', b.family.posType) +
+                '</div>') +
+          '</div>' +
+        '</article>' +
+
+        /* 3. 一、二年級 50 公尺跑走 */
+        '<article class="task-card ' + (b.run50.isGap ? 'theme-gap' : 'theme-run50') + '">' +
+          '<div class="task-head">' +
+            '<div><span class="task-time">11:00 – 11:20</span><h3 class="task-title">一、二年級 50 公尺跑走（項目 25–26）</h3></div>' +
+            '<span class="task-role-pill">' + esc(b.run50.role) + '</span>' +
+          '</div>' +
+          '<div class="task-grid">' +
+            '<div>' +
+              '<div class="sub-sessions"><span class="sub-pill">11:00 一年級</span><span class="sub-pill">11:10 二年級</span></div>' +
+              '<div class="location-banner"><span>📍</span><span>負責位置：' + esc(b.run50.location) + '</span></div>' +
+              '<div class="partners-line">🤝 <strong>搭檔／協作：</strong>' + esc(b.run50.partners.join('、')) + '</div>' +
+              renderChecklist(staff.name, 'run50', b.run50.notes) +
+            '</div>' +
+            (b.run50.posType === 'relay_prep'
+              ? buildEquipWidgetHtml('run50')
+              : '<div class="pos-map-box">' +
+                  '<div class="pos-map-cap"><span>🗺️ 場上站位位置</span><span class="pos-map-legend">■ 珊瑚粉框＝您的位置</span></div>' +
+                  buildPositionSvg('run50', b.run50.posType) +
+                '</div>') +
+          '</div>' +
+        '</article>' +
+
+        /* 4. 大隊接力 */
+        '<article class="task-card theme-relay">' +
+          '<div class="task-head">' +
+            '<div><span class="task-time">11:20 – 11:50</span><h3 class="task-title">三～五年級大隊接力決賽（項目 27–29）</h3></div>' +
+            '<span class="task-role-pill">' + esc(b.relay.role) + '</span>' +
+          '</div>' +
+          '<div class="task-grid">' +
+            '<div>' +
+              '<div class="sub-sessions">' +
+                '<span class="sub-pill">11:20 三年級</span>' +
+                '<span class="sub-pill">11:30 四年級</span>' +
+                '<span class="sub-pill">11:40 五年級</span>' +
+              '</div>' +
+              '<div class="location-banner"><span>📍</span><span>負責位置：' + esc(b.relay.location) + '</span></div>' +
+              '<div class="partners-line">🤝 <strong>同組搭檔：</strong>' + esc(b.relay.partners.join('、')) + '</div>' +
+              renderChecklist(staff.name, 'relay', b.relay.notes) +
+            '</div>' +
+            '<div class="pos-map-box">' +
+              '<div class="pos-map-cap"><span>🗺️ 場上站位位置</span><span class="pos-map-legend">■ 珊瑚粉框＝您的位置</span></div>' +
+              buildPositionSvg('relay', b.relay.posType) +
+            '</div>' +
+          '</div>' +
+        '</article>' +
+      '</div>' +
+    '</div>';
+  }
+
+  const tablist = document.getElementById('tablist');
+  const stage = document.getElementById('panels-stage');
+
+  GUIDE_DATA.staff.forEach(staff => {
+    const { total, done } = getStaffProgress(staff);
+    const tabBtn = document.createElement('button');
+    tabBtn.type = 'button';
+    tabBtn.role = 'tab';
+    tabBtn.id = 'tab-' + staff.name;
+    tabBtn.setAttribute('aria-selected', 'false');
+    tabBtn.setAttribute('tabindex', '-1');
+    tabBtn.dataset.key = staff.name;
+    tabBtn.innerHTML = '<span class="tab-dot' + (total > 0 && done === total ? ' is-done' : '') + '"></span>' + esc(staff.name);
+    tablist.appendChild(tabBtn);
+
+    const panel = document.createElement('section');
+    panel.id = 'panel-' + staff.name;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabBtn.id);
+    panel.setAttribute('hidden', 'until-found');
+    panel.innerHTML = buildStaffPanel(staff);
+    stage.appendChild(panel);
+  });
+
+  renderOverview();
+
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(stage.querySelectorAll('[role="tabpanel"]'));
+
+  function activateTab(key, updateUrl) {
+    const targetTab = tabs.find(t => t.dataset.key === key) || tabs[0];
+    const targetPanelId = 'panel-' + targetTab.dataset.key;
+
+    tabs.forEach(tab => {
+      const selected = tab === targetTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+    });
+
+    panels.forEach(panel => {
+      const active = panel.id === targetPanelId;
+      if (active) {
+        panel.removeAttribute('hidden');
+        panel.setAttribute('tabindex', '0');
+      } else {
+        panel.setAttribute('hidden', 'until-found');
+        panel.removeAttribute('tabindex');
+      }
+    });
+
+    targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+    if (updateUrl) {
+      try {
+        const url = new URL(window.location.href);
+        if (targetTab.dataset.key === 'overview') url.searchParams.delete('staff');
+        else url.searchParams.set('staff', targetTab.dataset.key);
+        history.replaceState(null, '', url.toString());
+      } catch (_) {}
+    }
+  }
+
+  tablist.addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (!tab) return;
+    activateTab(tab.dataset.key, true);
+  });
+
+  tablist.addEventListener('keydown', (e) => {
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      tabs[next].focus();
+      activateTab(tabs[next].dataset.key, true);
+    }
+  });
+
+  stage.addEventListener('beforematch', (e) => {
+    const panel = e.target.closest('[role="tabpanel"]');
+    if (!panel) return;
+    const key = panel.id.replace(/^panel-/, '');
+    activateTab(key, false);
+  });
+
+  stage.addEventListener('change', (e) => {
+    const cb = e.target.closest('input[type="checkbox"][data-check-id]');
+    if (!cb) return;
+    const id = cb.dataset.checkId;
+    checkState[id] = cb.checked;
+    cb.closest('.check-item')?.classList.toggle('is-checked', cb.checked);
+    saveCheckState();
+    updateStaffProgressUI(cb.dataset.staff);
+  });
+
+  stage.addEventListener('click', (e) => {
+    const eqBtn = e.target.closest('[data-equip-target]');
+    if (eqBtn) {
+      const widget = eqBtn.closest('[data-equip-widget]');
+      if (!widget) return;
+      const targetId = eqBtn.dataset.equipTarget;
+      widget.querySelectorAll('[data-equip-target]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b === eqBtn));
+      });
+      widget.querySelectorAll('[data-equip-panel]').forEach(p => {
+        p.hidden = p.dataset.equipPanel !== targetId;
+      });
+      return;
+    }
+
+    if (e.target.closest('[data-goto-rules]')) {
+      activateTab('overview', true);
+      const anchor = document.getElementById('overview-rules-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const toggleBtn = e.target.closest('[data-toggle-all]');
+    if (toggleBtn) {
+      const box = document.getElementById(toggleBtn.dataset.toggleAll);
+      if (!box) return;
+      const list = Array.from(box.querySelectorAll('details.race-detail'));
+      const shouldOpen = list.some(d => !d.open);
+      list.forEach(d => { d.open = shouldOpen; });
+      return;
+    }
+
+    const copyBtn = e.target.closest('[data-copy-link]');
+    if (copyBtn) {
+      const name = copyBtn.dataset.copyLink;
+      let shareUrl = '';
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('staff', name);
+        shareUrl = u.toString();
+      } catch (_) {
+        shareUrl = '?staff=' + encodeURIComponent(name);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('已複製「' + name + '」專屬連結！');
+        }).catch(() => showToast('連結：?staff=' + name));
+      } else {
+        showToast('網址加上 ?staff=' + name + ' 即可直達個人頁');
+      }
+      return;
+    }
+
+    const resetBtn = e.target.closest('[data-reset-staff]');
+    if (resetBtn) {
+      const name = resetBtn.dataset.resetStaff;
+      Object.keys(checkState).forEach(k => {
+        if (k.startsWith(name + ':')) delete checkState[k];
+      });
+      saveCheckState();
+      const panel = document.getElementById('panel-' + name);
+      if (panel) {
+        panel.querySelectorAll('input[type="checkbox"][data-check-id]').forEach(cb => {
+          cb.checked = false;
+          cb.closest('.check-item')?.classList.remove('is-checked');
+        });
+      }
+      updateStaffProgressUI(name);
+      showToast('已重置「' + name + '」的確認勾選');
+    }
+  });
+
+  if (!CSS.supports('animation-timeline', 'scroll()')) {
+    const first = tabs[0];
+    const last = tabs[tabs.length - 1];
+    if (first && last && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        for (const { target, intersectionRatio } of entries) {
+          tablist.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+        }
+      }, { root: tablist, threshold: 1, rootMargin: '1px' });
+      obs.observe(first);
+      obs.observe(last);
+    }
+  }
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('staff') || (window.location.hash || '').replace(/^#panel-/, '');
+    if (requested && tabs.some(t => t.dataset.key === requested)) {
+      activateTab(requested, false);
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
