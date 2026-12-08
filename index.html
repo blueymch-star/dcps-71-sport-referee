@@ -1536,11 +1536,57 @@
     }
   }
 
-  /* 趣味競賽計時與成績統計分頁 */
+  /* 趣味競賽計時與成績統計分頁（緊湊同屏駕駛艙） */
+  .timer-cockpit-card {
+    background: var(--surface);
+    border: var(--border-ink);
+    border-radius: var(--radius-xl);
+    padding: 0.75rem 0.95rem;
+    box-shadow: var(--shadow-pop);
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+  }
+
+  .timer-cockpit-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .timer-cockpit-title {
+    margin: 0;
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  .timer-cockpit-sub {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-inline-start: 0.4rem;
+  }
+
   .timer-race-selector {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem;
+  }
+
+  @media (min-width: 640px) {
+    .timer-race-selector {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .timer-race-selector {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 
   .race-pick-btn {
@@ -1549,14 +1595,14 @@
     background: var(--bg-washi);
     color: var(--ink);
     font: inherit;
-    padding: 0.5rem 0.65rem;
-    min-height: 54px;
-    border-radius: var(--radius-md);
+    padding: 0.34rem 0.52rem;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 0.18rem;
+    gap: 0.1rem;
     box-shadow: var(--shadow-pop-sm);
     transition: background-color 0.15s ease, transform 0.12s ease;
   }
@@ -1575,8 +1621,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.35rem;
-    font-size: 0.74rem;
+    gap: 0.25rem;
+    font-size: 0.69rem;
     font-weight: 800;
     color: var(--ink-muted);
   }
@@ -1586,21 +1632,21 @@
   }
 
   .race-pick-title {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.24;
     color: var(--ink);
   }
 
   .race-pick-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.05rem 0.42rem;
+    gap: 0.15rem;
+    padding: 0.02rem 0.36rem;
     border-radius: 999px;
     border: 1.5px solid var(--ink);
     background: var(--bg-washi);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 800;
     white-space: nowrap;
   }
@@ -1613,97 +1659,147 @@
     background: var(--wakatake);
   }
 
-  .timer-rule-strip {
-    margin-block-start: 0.75rem;
+  details.timer-rules-toggle {
     background: var(--mizuiro-soft);
     border: var(--border-ink-thin);
-    border-radius: var(--radius-md);
-    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  details.timer-rules-toggle > summary {
+    padding: 0.32rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 36px;
+  }
+
+  details.timer-rules-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.timer-rules-toggle > summary::after {
+    content: "▼ 展開";
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  details.timer-rules-toggle[open] > summary {
+    background: var(--mizuiro);
+    border-block-end: var(--border-ink-thin);
+  }
+
+  details.timer-rules-toggle[open] > summary::after {
+    content: "▲ 收合";
+    color: var(--ink);
+  }
+
+  .timer-rule-body {
+    padding: 0.5rem 0.7rem;
     display: flex;
     flex-direction: column;
-    gap: 0.48rem;
-    font-size: 0.86rem;
-    line-height: 1.5;
+    gap: 0.38rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
   }
 
   .penalty-chips-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.38rem;
+    gap: 0.32rem;
   }
 
   .penalty-chip-label {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: var(--ink);
   }
 
-  .penalty-hint-chip {
-    appearance: none;
+  .penalty-ref-pill {
+    display: inline-flex;
+    align-items: center;
     border: 1.5px solid var(--ink);
     background: var(--coral-soft);
     color: var(--ink);
-    font: inherit;
-    font-size: 0.76rem;
+    font-size: 0.73rem;
     font-weight: 700;
-    padding: 0.24rem 0.58rem;
-    min-height: 34px;
+    padding: 0.14rem 0.5rem;
     border-radius: 999px;
-    cursor: pointer;
-    text-align: left;
-    line-height: 1.35;
-  }
-
-  .penalty-hint-chip:hover {
-    background: var(--coral);
+    line-height: 1.3;
   }
 
   .timer-master-card {
     background: var(--yamabuki-soft);
     border: var(--border-ink);
     border-radius: var(--radius-xl);
-    padding: 1rem 1.2rem;
+    padding: 0.58rem 0.95rem;
     box-shadow: var(--shadow-pop);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.85rem 1.2rem;
+    gap: 0.55rem 0.9rem;
   }
 
   .timer-clock-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem 0.85rem;
+    gap: 0.5rem 0.75rem;
   }
 
   .timer-clock-display {
     font-variant-numeric: tabular-nums;
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: clamp(1.65rem, 6.2vw, 2.25rem);
     font-weight: 800;
-    line-height: 1.08;
+    line-height: 1.06;
     letter-spacing: 0.03em;
     color: var(--ink);
     background: var(--bg-washi);
     border: var(--border-ink);
-    border-radius: var(--radius-lg);
-    padding: 0.38rem 0.9rem;
+    border-radius: var(--radius-md);
+    padding: 0.28rem 0.78rem;
     box-shadow: var(--shadow-pop-sm);
-    min-inline-size: 6.4em;
+    min-inline-size: 6em;
     text-align: center;
+  }
+
+  .timer-master-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+  }
+
+  .timer-master-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .timer-race-name-mini {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
   }
 
   .timer-status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.32rem;
-    padding: 0.24rem 0.68rem;
+    gap: 0.28rem;
+    padding: 0.14rem 0.55rem;
     border-radius: 999px;
     border: var(--border-ink-thin);
     background: var(--bg-washi);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 800;
     white-space: nowrap;
   }
@@ -1719,14 +1815,14 @@
   .timer-master-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.42rem;
     align-items: center;
   }
 
   .btn-lg {
-    min-height: 48px;
-    padding: 0.52rem 1.1rem;
-    font-size: 0.94rem;
+    min-height: 44px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.88rem;
     font-weight: 800;
   }
 
@@ -1763,22 +1859,32 @@
     box-shadow: none;
   }
 
+  .lane-grid-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    container-type: inline-size;
+  }
+
+  .lane-col-headers {
+    display: none;
+  }
+
   .lane-grid {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    container-type: inline-size;
+    gap: 0.42rem;
   }
 
   .lane-card {
     background: var(--surface);
     border: var(--border-ink);
-    border-radius: var(--radius-xl);
-    padding: 0.75rem 0.9rem;
-    box-shadow: var(--shadow-pop);
+    border-radius: var(--radius-lg);
+    padding: 0.52rem 0.7rem;
+    box-shadow: var(--shadow-pop-sm);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.55rem 0.7rem;
+    gap: 0.4rem 0.65rem;
     align-items: center;
   }
 
@@ -1794,8 +1900,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.45rem;
-    padding-block-end: 0.42rem;
+    gap: 0.4rem;
+    padding-block-end: 0.3rem;
     border-block-end: 2px dashed var(--ink);
   }
 
@@ -1803,24 +1909,24 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.35rem 0.45rem;
+    gap: 0.25rem 0.4rem;
   }
 
   .lane-class-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.16rem 0.65rem;
+    padding: 0.12rem 0.58rem;
     border-radius: 999px;
     background: var(--mizuiro);
     border: var(--border-ink-thin);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 800;
     white-space: nowrap;
   }
 
   .lane-judge {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--ink-muted);
     white-space: nowrap;
@@ -1829,12 +1935,12 @@
   .lane-rank-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.16rem 0.6rem;
+    gap: 0.18rem;
+    padding: 0.12rem 0.52rem;
     border-radius: 999px;
     border: var(--border-ink-thin);
     background: var(--bg-washi);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 800;
     white-space: nowrap;
   }
@@ -1845,48 +1951,37 @@
 
   .lane-controls-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem 0.65rem;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1.15fr) minmax(112px, 0.85fr);
+    gap: 0.4rem 0.5rem;
+    align-items: center;
   }
 
   .lane-stop-row {
-    grid-column: 1 / -1;
     display: flex;
-    gap: 0.42rem;
+    gap: 0.35rem;
     align-items: stretch;
   }
 
   .lane-stop-btn {
     flex: 1 1 auto;
-    min-height: 48px;
-    font-size: 0.94rem;
+    min-height: 44px;
+    font-size: 0.86rem;
     font-weight: 800;
-    padding-inline: 0.75rem;
+    padding: 0.3rem 0.55rem;
   }
 
   .lane-clear-btn {
     flex: none;
-    min-width: 48px;
-    min-height: 48px;
-    padding-inline: 0.65rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0.5rem;
   }
 
   .lane-field {
     display: flex;
     flex-direction: column;
-    gap: 0.22rem;
+    gap: 0.18rem;
     min-width: 0;
-  }
-
-  .lane-field-time {
-    grid-column: 1 / -1;
-  }
-
-  .lane-field label {
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--ink);
   }
 
   .lane-input {
@@ -1899,13 +1994,14 @@
     background: var(--bg-washi);
     border: var(--border-ink-thin);
     border-radius: var(--radius-sm);
-    padding: 0.38rem 0.62rem;
+    padding: 0.28rem 0.52rem;
     min-height: 44px;
   }
 
   .lane-input.is-time {
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
+    text-align: center;
   }
 
   .lane-input:focus-visible {
@@ -1919,12 +2015,12 @@
   }
 
   .lane-field-error {
-    font-size: 0.74rem;
+    font-size: 0.71rem;
     font-weight: 800;
     color: var(--ink);
     background: var(--coral);
-    border-radius: 8px;
-    padding: 0.16rem 0.48rem;
+    border-radius: 6px;
+    padding: 0.12rem 0.4rem;
   }
 
   .lane-field-error[hidden] {
@@ -1935,24 +2031,24 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.32rem;
+    gap: 0.28rem;
     background: var(--bg-washi);
     border: var(--border-ink-thin);
-    border-radius: var(--radius-md);
-    padding: 0.28rem 0.4rem;
-    min-height: 48px;
+    border-radius: var(--radius-sm);
+    padding: 0.18rem 0.32rem;
+    min-height: 44px;
   }
 
   .stepper-btn {
     appearance: none;
-    min-width: 44px;
-    min-height: 44px;
-    border-radius: 12px;
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 10px;
     border: var(--border-ink-thin);
     background: var(--yamabuki-soft);
     color: var(--ink);
     font: inherit;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-grid;
@@ -1973,14 +2069,14 @@
 
   .stepper-value {
     text-align: center;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.2;
   }
 
   .stepper-value .penalty-sec {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     color: var(--ink-muted);
   }
 
@@ -1988,79 +2084,60 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0.1rem;
+    align-items: flex-end;
+    gap: 0.05rem;
     background: var(--bg-washi);
     border: var(--border-ink-thin);
-    border-radius: var(--radius-md);
-    padding: 0.35rem 0.62rem;
-    font-size: 0.74rem;
+    border-radius: var(--radius-sm);
+    padding: 0.22rem 0.55rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    min-height: 48px;
+    color: var(--ink-muted);
+    min-height: 44px;
   }
 
   .lane-final-total {
     font-variant-numeric: tabular-nums;
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     font-weight: 800;
     color: var(--ink);
   }
 
-  .lane-note-row {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .lane-note-row label {
-    flex: none;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--ink-muted);
-    white-space: nowrap;
-  }
-
-  .lane-note-row .lane-input {
-    min-height: 40px;
-    padding: 0.3rem 0.6rem;
-  }
-
-  @container (width >= 560px) {
+  @container (width >= 600px) {
     .lane-controls-grid {
-      grid-template-columns: minmax(165px, 1.15fr) minmax(130px, 0.9fr) minmax(165px, 1fr) minmax(135px, 0.9fr);
-      align-items: end;
-    }
-    .lane-stop-row {
-      grid-column: auto;
-    }
-    .lane-field-time {
-      grid-column: auto;
+      grid-template-columns: minmax(165px, 1.15fr) minmax(130px, 0.85fr) minmax(165px, 1fr) minmax(128px, 0.82fr);
     }
   }
 
-  @container (width >= 880px) {
+  @container (width >= 860px) {
+    .lane-col-headers {
+      display: grid;
+      grid-template-columns: 185px minmax(165px, 1.15fr) minmax(135px, 0.85fr) minmax(168px, 1fr) minmax(132px, 0.82fr);
+      gap: 0.65rem;
+      padding-inline: 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+    .lane-col-headers > span:last-child {
+      text-align: right;
+    }
     .lane-card {
-      grid-template-columns: 146px minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      gap: 0.48rem 0.85rem;
-      padding: 0.72rem 0.95rem;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 0.65rem;
+      padding: 0.44rem 0.78rem;
     }
     .lane-head {
-      grid-row: 1 / 3;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 0.35rem;
       padding-block-end: 0;
-      padding-inline-end: 0.75rem;
+      padding-inline-end: 0.6rem;
       border-block-end: 0;
       border-inline-end: 2px dashed var(--ink);
-      height: 100%;
+      min-height: 44px;
     }
-    .lane-controls-grid {
-      grid-column: 2;
-    }
-    .lane-note-row {
-      grid-column: 2;
+    .lane-title-group {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.08rem;
     }
   }
 
@@ -2070,7 +2147,6 @@
     --label-3: "原始碼表";
     --label-4: "+5 秒違規";
     --label-5: "最終成績";
-    --label-6: "備註";
   }
 
   table.summary-all-table {
@@ -2083,7 +2159,6 @@
   }
 
   @container (width < 600px) {
-    table.rank-table tbody td:nth-child(6)::before,
     table.summary-all-table tbody td:nth-child(6)::before {
       content: var(--label-6);
     }
@@ -2203,9 +2278,21 @@
     white-space: nowrap;
   }
 
+  #panel-timer .panel-inner {
+    gap: 0.62rem;
+  }
+
   @media (max-width: 540px) {
+    .timer-cockpit-card {
+      padding: 0.62rem 0.68rem;
+      gap: 0.45rem;
+    }
+    .timer-cockpit-sub {
+      display: none;
+    }
     .timer-master-card {
-      padding: 0.85rem 0.85rem;
+      padding: 0.58rem 0.68rem;
+      gap: 0.48rem;
     }
     .timer-clock-group {
       width: 100%;
@@ -2223,7 +2310,7 @@
       grid-column: 1 / -1;
     }
     .lane-card {
-      padding: 0.85rem 0.82rem;
+      padding: 0.5rem 0.62rem;
     }
   }
 
@@ -4250,7 +4337,7 @@ const GUIDE_DATA = {
   function createEmptyRaceState() {
     const lanes = {};
     FUN_CLASSES.forEach(c => {
-      lanes[c.key] = { rawMs: null, penalties: 0, note: '' };
+      lanes[c.key] = { rawMs: null, penalties: 0 };
     });
     return { running: false, startedAtMs: 0, elapsedMs: 0, lanes };
   }
@@ -4279,8 +4366,7 @@ const GUIDE_DATA = {
             const rawVal = sl.rawMs === null || sl.rawMs === '' || sl.rawMs === undefined ? null : Number(sl.rawMs);
             def.lanes[c.key] = {
               rawMs: rawVal !== null && Number.isFinite(rawVal) && rawVal >= 0 ? Math.round(rawVal / 10) * 10 : null,
-              penalties: Number.isFinite(Number(sl.penalties)) ? Math.max(0, Math.min(99, Math.trunc(Number(sl.penalties)))) : 0,
-              note: typeof sl.note === 'string' ? sl.note.slice(0, 120) : ''
+              penalties: Number.isFinite(Number(sl.penalties)) ? Math.max(0, Math.min(99, Math.trunc(Number(sl.penalties)))) : 0
             };
           }
         });
@@ -4348,7 +4434,7 @@ const GUIDE_DATA = {
   function computeRaceRanking(raceId) {
     const rs = timerState.races[raceId] || createEmptyRaceState();
     const entries = FUN_CLASSES.map(c => {
-      const lane = rs.lanes[c.key] || { rawMs: null, penalties: 0, note: '' };
+      const lane = rs.lanes[c.key] || { rawMs: null, penalties: 0 };
       const rawMs = lane.rawMs;
       const penalties = lane.penalties || 0;
       const penaltyMs = penalties * 5000;
@@ -4361,7 +4447,6 @@ const GUIDE_DATA = {
         penalties,
         penaltyMs,
         finalMs,
-        note: lane.note || '',
         rank: null
       };
     });
@@ -4437,7 +4522,6 @@ const GUIDE_DATA = {
     });
   }
 
-  let activeNoteClass = '甲';
   let timerRafId = 0;
 
   function updateClockNodeOnly() {
@@ -4501,61 +4585,10 @@ const GUIDE_DATA = {
 
   function copyTextToClipboard(text, okMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast('無法自動複製，請手動選取匯出'));
+      navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast('無法自動複製，請手動選取或列印'));
     } else {
-      showToast('瀏覽器不支援剪貼簿複製，請使用匯出 CSV / JSON');
+      showToast('瀏覽器不支援剪貼簿複製，請改用列印成績總表');
     }
-  }
-
-  function downloadFile(filename, content, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function exportCsvScores() {
-    const headers = ['時間', '年級', '競賽項目', '班級', '計時裁判', '原始碼表時間', '原始秒數', '違規次數', '罰秒(秒)', '最終成績', '最終秒數', '名次', '備註'];
-    const rows = [headers];
-    GUIDE_DATA.funRaces.forEach(fr => {
-      const ranking = computeRaceRanking(fr.id);
-      FUN_CLASSES.forEach(c => {
-        const item = ranking.byClass[c.key];
-        rows.push([
-          fr.time,
-          fr.gradeLabel,
-          fr.title,
-          c.label,
-          c.judge,
-          item.rawMs !== null ? formatMs(item.rawMs) : '',
-          item.rawMs !== null ? (item.rawMs / 1000).toFixed(2) : '',
-          String(item.penalties),
-          String(item.penalties * 5),
-          item.finalMs !== null ? formatMs(item.finalMs) : '',
-          item.finalMs !== null ? (item.finalMs / 1000).toFixed(2) : '',
-          item.rank !== null ? String(item.rank) : '',
-          item.note
-        ]);
-      });
-    });
-    const csvBody = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
-    downloadFile('dcps71-fun-race-scores.csv', csvBody, 'text/csv;charset=utf-8;');
-    showToast('已匯出 CSV 成績總表！');
-  }
-
-  function exportJsonBackup() {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      project: 'dcps-71-sport-referee',
-      data: timerState
-    };
-    downloadFile('dcps71-fun-timer-backup.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8;');
-    showToast('已匯出 JSON 備份檔！');
   }
 
   function renderTimerPanel() {
@@ -4574,24 +4607,19 @@ const GUIDE_DATA = {
       const isSelected = fr.id === activeRace.id;
       let badgeHtml = '<span class="race-pick-badge">' + rRank.recordedCount + '/5</span>';
       if (rState && rState.running) {
-        badgeHtml = '<span class="race-pick-badge is-running">● 計時中</span>';
+        badgeHtml = '<span class="race-pick-badge is-running">● 計時</span>';
       } else if (rRank.recordedCount === FUN_CLASSES.length) {
         badgeHtml = '<span class="race-pick-badge is-done">✓ 5/5</span>';
       }
       return '<button type="button" class="race-pick-btn" data-pick-race="' + esc(fr.id) + '" aria-pressed="' + String(isSelected) + '">' +
-        '<span class="race-pick-top"><span>' + esc(fr.time + ' · ' + fr.gradeLabel) + '</span>' + badgeHtml + '</span>' +
-        '<span class="race-pick-title">《' + esc(fr.title) + '》</span>' +
+        '<span class="race-pick-top"><span>' + esc(fr.time + ' · ' + fr.gradeLabel.replace('年級', '年')) + '</span>' + badgeHtml + '</span>' +
+        '<span class="race-pick-title">' + esc(fr.title) + '</span>' +
       '</button>';
     }).join('');
 
-    const penaltyChipsHtml = activeRace.penalties.map((p, idx) => {
-      const shortTxt = shortPenaltyText(p);
-      return '<button type="button" class="penalty-hint-chip" data-penalty-chip="' + esc(shortTxt) + '" title="' + esc(p) + '">⚠️ ' + esc(shortTxt) + '（點帶入備註）</button>';
-    }).join('');
-
-    const penaltyDatalistHtml = '<datalist id="timer-penalties-datalist">' +
-      activeRace.penalties.map(p => '<option value="' + esc(shortPenaltyText(p)) + '"></option>').join('') +
-    '</datalist>';
+    const penaltyRefHtml = activeRace.penalties.map(p =>
+      '<span class="penalty-ref-pill">⚠️ ' + esc(shortPenaltyText(p)) + '</span>'
+    ).join('');
 
     const statusText = rs.running ? '計時進行中' : (elapsedNow > 0 ? '已暫停' : '待機就緒');
     const statusCls = rs.running ? ' is-running' : (elapsedNow > 0 ? ' is-paused' : '');
@@ -4603,40 +4631,35 @@ const GUIDE_DATA = {
       const cardCls = 'lane-card' + (isRecorded ? ' is-recorded' : '') + (item.rank === 1 ? ' is-rank-1' : '');
       const inputId = 'time-in-' + activeRace.id + '-' + c.key;
       const errId = 'time-err-' + activeRace.id + '-' + c.key;
-      const noteId = 'note-in-' + activeRace.id + '-' + c.key;
-      const stopLabel = isRecorded ? '↺ 重新停錶（覆寫）' : '⏹ 停錶記錄';
+      const stopLabel = isRecorded ? '↺ 重停覆寫' : '⏹ 停錶記錄';
 
       return '<article class="' + cardCls + '" data-lane-card="' + esc(c.key) + '">' +
         '<div class="lane-head">' +
           '<div class="lane-title-group">' +
             '<span class="lane-class-badge">' + esc(c.label) + '</span>' +
-            '<span class="lane-judge">計時：' + esc(c.judge) + '</span>' +
+            '<span class="lane-judge">' + esc(c.judge) + '</span>' +
           '</div>' +
           rankLabelHtml(item.rank) +
         '</div>' +
         '<div class="lane-controls-grid">' +
           '<div class="lane-stop-row">' +
             '<button type="button" class="btn btn-stop lane-stop-btn" data-lane-stop="' + esc(c.key) + '"' + (!hasElapsed && !isRecorded ? ' disabled' : '') + '>' + stopLabel + '</button>' +
-            '<button type="button" class="btn lane-clear-btn" data-lane-clear="' + esc(c.key) + '" aria-label="清除' + esc(c.label) + '成績" title="清除' + esc(c.label) + '成績"' + (!isRecorded && !item.penalties && !item.note ? ' disabled' : '') + '>✕</button>' +
+            '<button type="button" class="btn lane-clear-btn" data-lane-clear="' + esc(c.key) + '" aria-label="清除' + esc(c.label) + '成績" title="清除' + esc(c.label) + '成績"' + (!isRecorded && !item.penalties ? ' disabled' : '') + '>✕</button>' +
           '</div>' +
-          '<div class="lane-field lane-field-time">' +
-            '<label for="' + esc(inputId) + '">碼表時間（MM:SS.cc 或秒數）</label>' +
-            '<input type="text" id="' + esc(inputId) + '" class="lane-input is-time" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="01:23.45 或 83.45" value="' + (isRecorded ? esc(formatMs(item.rawMs)) : '') + '" data-lane-time="' + esc(c.key) + '" aria-describedby="' + esc(errId) + '">' +
+          '<div class="lane-field">' +
+            '<label for="' + esc(inputId) + '" class="visually-hidden">' + esc(c.label) + '碼表時間（MM:SS.cc 或秒數）</label>' +
+            '<input type="text" id="' + esc(inputId) + '" class="lane-input is-time" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="01:23.45" value="' + (isRecorded ? esc(formatMs(item.rawMs)) : '') + '" data-lane-time="' + esc(c.key) + '" aria-describedby="' + esc(errId) + '">' +
             '<div id="' + esc(errId) + '" class="lane-field-error" role="alert" hidden></div>' +
           '</div>' +
           '<div class="penalty-stepper" role="group" aria-label="' + esc(c.label) + ' +5 秒違規計次">' +
             '<button type="button" class="stepper-btn" data-pen-delta="-1" data-lane="' + esc(c.key) + '" aria-label="減少一次' + esc(c.label) + '違規"' + (item.penalties <= 0 ? ' disabled' : '') + '>－</button>' +
-            '<div class="stepper-value">違規 <strong>' + item.penalties + '</strong> 次<span class="penalty-sec">（+' + (item.penalties * 5) + ' 秒）</span></div>' +
+            '<div class="stepper-value">違規 <strong>' + item.penalties + '</strong> 次<span class="penalty-sec">（+' + (item.penalties * 5) + 's）</span></div>' +
             '<button type="button" class="stepper-btn" data-pen-delta="1" data-lane="' + esc(c.key) + '" aria-label="增加一次' + esc(c.label) + '違規＋5秒">＋</button>' +
           '</div>' +
           '<div class="lane-final-bar">' +
-            '<span>' + (isRecorded ? '原始 ' + formatMs(item.rawMs) + ' ＋ ' + (item.penalties * 5) + 's' : '尚未鎖定時間') + '</span>' +
-            '<span class="lane-final-total">最終 ' + formatMs(item.finalMs) + '</span>' +
+            '<span>' + (isRecorded ? '原始 ' + formatMs(item.rawMs) + (item.penalties ? ' +' + (item.penalties * 5) + 's' : '') : '最終成績') + '</span>' +
+            '<span class="lane-final-total">' + formatMs(item.finalMs) + '</span>' +
           '</div>' +
-        '</div>' +
-        '<div class="lane-note-row">' +
-          '<label for="' + esc(noteId) + '">備註</label>' +
-          '<input type="text" id="' + esc(noteId) + '" class="lane-input" list="timer-penalties-datalist" maxlength="120" enterkeyhint="done" placeholder="點上方違規標籤或輸入說明（選填）" value="' + esc(item.note) + '" data-lane-note="' + esc(c.key) + '">' +
         '</div>' +
       '</article>';
     }).join('');
@@ -4649,7 +4672,6 @@ const GUIDE_DATA = {
         '<td class="rank-cell-time">' + formatMs(item.rawMs) + '</td>' +
         '<td>' + (item.penalties > 0 ? '<span class="penalty-badge">+' + (item.penalties * 5) + ' 秒</span>（' + item.penalties + ' 次）' : '0 次') + '</td>' +
         '<td class="rank-cell-time">' + formatMs(item.finalMs) + '</td>' +
-        '<td>' + (item.note ? esc(item.note) : '—') + '</td>' +
       '</tr>';
     }).join('');
 
@@ -4671,39 +4693,35 @@ const GUIDE_DATA = {
     }).join('');
 
     mount.innerHTML =
-      '<div class="hero-card">' +
-        '<div class="hero-top">' +
+      '<section class="timer-cockpit-card no-print" aria-label="趣味競賽計時場次與工具">' +
+        '<div class="timer-cockpit-top">' +
           '<div>' +
-            '<h2 class="staff-name"><span class="keep-phrase">⏱️ 趣味競賽・</span><span class="keep-phrase">現場計時與成績統計台</span></h2>' +
-            '<p class="staff-subtitle">支援「統一鳴槍＋甲～戊 5 班停錶」與「手動輸入實體碼表時間」，自動加計 +5 秒違規並即時排定 1–5 名；資料自動存於本機，重整頁面不中斷計時。</p>' +
+            '<h2 class="timer-cockpit-title">⏱️ 趣味競賽計時統計台<span class="timer-cockpit-sub">雙軌計時・自動加罰 +5 秒</span></h2>' +
           '</div>' +
-          '<div class="action-row no-print">' +
+          '<div class="action-row">' +
             '<button type="button" class="btn btn-outline-sky" data-copy-race-broadcast>📋 複製本場播報</button>' +
-            '<button type="button" class="btn btn-outline-sky" data-copy-all-broadcast>📋 複製全 6 場播報</button>' +
-            '<button type="button" class="btn" data-export-csv>📥 匯出 CSV</button>' +
-            '<button type="button" class="btn" data-export-json>💾 備份 JSON</button>' +
-            '<button type="button" class="btn" data-import-json>📂 還原 JSON</button>' +
             '<button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 列印成績總表</button>' +
-            '<input type="file" id="timer-json-file" accept=".json,application/json" class="visually-hidden">' +
           '</div>' +
         '</div>' +
-      '</div>' +
-
-      '<section class="section-card no-print">' +
-        '<h3 class="section-title"><span class="section-title-text"><span class="keep-phrase">🎪 選擇計時場次</span><span class="section-title-note">（09:40–10:30 依官方賽程順序）</span></span></h3>' +
         '<div class="timer-race-selector" role="group" aria-label="趣味競賽場次選擇">' + raceButtonsHtml + '</div>' +
-        '<div class="timer-rule-strip">' +
-          '<div><strong>⏱️ ' + esc(activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》') + '停錶依據：</strong>' + esc(activeRace.timingRule) + '</div>' +
-          '<div class="penalty-chips-row"><span class="penalty-chip-label">本場 +5 秒違規提示：</span>' + penaltyChipsHtml + '</div>' +
-        '</div>' +
+        '<details class="timer-rules-toggle">' +
+          '<summary>📖 ' + esc(activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》') + ' 停錶依據與 +5 秒違規提示</summary>' +
+          '<div class="timer-rule-body">' +
+            '<div><strong>⏱️ 停錶依據：</strong>' + esc(activeRace.timingRule) + '</div>' +
+            '<div class="penalty-chips-row"><span class="penalty-chip-label">+5 秒違規：</span>' + penaltyRefHtml + '</div>' +
+          '</div>' +
+        '</details>' +
       '</section>' +
 
       '<section class="timer-master-card no-print" aria-label="主控碼表">' +
         '<div class="timer-clock-group">' +
           '<div class="timer-clock-display" id="timer-main-clock" aria-live="off">' + formatMs(elapsedNow) + '</div>' +
-          '<div>' +
-            '<div class="timer-status-pill' + statusCls + '">' + esc(statusText) + '</div>' +
-            '<div class="staff-subtitle">' + esc(activeRace.gradeLabel + '《' + activeRace.title + '》・已記錄 ' + ranking.recordedCount + ' / 5 班') + '</div>' +
+          '<div class="timer-master-meta">' +
+            '<div class="timer-master-meta-row">' +
+              '<span class="timer-status-pill' + statusCls + '">' + esc(statusText) + '</span>' +
+              '<span class="timer-race-name-mini">' + esc(activeRace.gradeLabel + '《' + activeRace.title + '》') + '</span>' +
+            '</div>' +
+            '<div class="lane-judge">已記錄 ' + ranking.recordedCount + ' / 5 班（重整不中斷計時）</div>' +
           '</div>' +
         '</div>' +
         '<div class="timer-master-actions">' +
@@ -4713,15 +4731,22 @@ const GUIDE_DATA = {
         '</div>' +
       '</section>' +
 
-      penaltyDatalistHtml +
-
-      '<section class="lane-grid no-print" aria-label="甲至戊五班賽道計時與違規記錄">' + laneCardsHtml + '</section>' +
+      '<section class="lane-grid-wrap no-print" aria-label="甲至戊五班賽道計時">' +
+        '<div class="lane-col-headers" aria-hidden="true">' +
+          '<span>班級／裁判／名次</span>' +
+          '<span>現場停錶</span>' +
+          '<span>碼表手動輸入 (MM:SS.cc)</span>' +
+          '<span>+5 秒違規</span>' +
+          '<span>最終成績</span>' +
+        '</div>' +
+        '<div class="lane-grid">' + laneCardsHtml + '</div>' +
+      '</section>' +
 
       '<section class="section-card">' +
         '<h3 class="section-title"><span class="section-title-text"><span class="keep-phrase">🏆 本場即時成績名次表：</span><span class="keep-phrase">' + esc(activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》') + '</span></span></h3>' +
         '<div tabindex="0" role="region" aria-label="本場即時成績名次表" class="table-wrapper">' +
           '<table class="rank-table">' +
-            '<thead><tr><th>名次</th><th>班級／裁判</th><th>原始碼表</th><th>+5 秒違規</th><th>最終成績</th><th>備註</th></tr></thead>' +
+            '<thead><tr><th>名次</th><th>班級／裁判</th><th>原始碼表</th><th>+5 秒違規</th><th>最終成績</th></tr></thead>' +
             '<tbody>' + rankRowsHtml + '</tbody>' +
           '</table>' +
         '</div>' +
@@ -4772,61 +4797,12 @@ const GUIDE_DATA = {
 
   const timerMountEl = document.getElementById('timer-mount');
   if (timerMountEl) {
-    timerMountEl.addEventListener('focusin', (e) => {
-      const noteEl = e.target.closest('[data-lane-note]');
-      if (noteEl) activeNoteClass = noteEl.dataset.laneNote;
-      const timeEl = e.target.closest('[data-lane-time]');
-      if (timeEl) activeNoteClass = timeEl.dataset.laneTime;
-    });
-
     timerMountEl.addEventListener('input', (e) => {
       const timeEl = e.target.closest('[data-lane-time]');
       if (timeEl) {
         timeEl.removeAttribute('aria-invalid');
         const errEl = document.getElementById('time-err-' + timerState.activeRaceId + '-' + timeEl.dataset.laneTime);
         if (errEl) errEl.hidden = true;
-        return;
-      }
-      const noteEl = e.target.closest('[data-lane-note]');
-      if (noteEl) {
-        const rs = timerState.races[timerState.activeRaceId];
-        rs.lanes[noteEl.dataset.laneNote].note = noteEl.value.slice(0, 120);
-        saveTimerState();
-      }
-    });
-
-    timerMountEl.addEventListener('change', (e) => {
-      const fileEl = e.target.closest('#timer-json-file');
-      if (fileEl && fileEl.files && fileEl.files[0]) {
-        const file = fileEl.files[0];
-        const reader = new FileReader();
-        reader.onload = async () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || ''));
-            const candidate = parsed && parsed.data ? parsed.data : parsed;
-            if (!candidate || !candidate.races) throw new Error('invalid');
-            const ok = await confirmAction({
-              title: '確定匯入 JSON 備份？',
-              desc: '匯入檔案「' + file.name + '」將會覆蓋目前所有 6 場趣味競賽的計時與成績紀錄。',
-              okText: '確定覆蓋匯入'
-            });
-            if (!ok) return;
-            timerState = normalizeTimerState(candidate);
-            saveTimerState();
-            renderTimerPanel();
-            showToast('已成功還原 JSON 備份！');
-          } catch (_) {
-            showToast('JSON 備份格式不正確，無法匯入');
-          }
-        };
-        reader.readAsText(file, 'utf-8');
-        fileEl.value = '';
-        return;
-      }
-
-      const noteEl = e.target.closest('[data-lane-note]');
-      if (noteEl) {
-        renderTimerPanel();
       }
     });
 
@@ -4841,12 +4817,6 @@ const GUIDE_DATA = {
       if (timeEl) {
         e.preventDefault();
         handleTimerTimeInputCommit(timeEl);
-        return;
-      }
-      const noteEl = e.target.closest('[data-lane-note]');
-      if (noteEl) {
-        e.preventDefault();
-        noteEl.blur();
       }
     });
 
@@ -4858,20 +4828,6 @@ const GUIDE_DATA = {
           timerState.activeRaceId = nextId;
           saveTimerState();
           renderTimerPanel();
-        }
-        return;
-      }
-
-      const chipBtn = e.target.closest('[data-penalty-chip]');
-      if (chipBtn) {
-        const text = chipBtn.dataset.penaltyChip;
-        const rs = timerState.races[timerState.activeRaceId];
-        const lane = rs.lanes[activeNoteClass];
-        if (lane) {
-          lane.note = lane.note ? (lane.note.includes(text) ? lane.note : lane.note + '、' + text) : text;
-          saveTimerState();
-          renderTimerPanel();
-          showToast('已帶入「' + activeNoteClass + '班」備註：' + text);
         }
         return;
       }
@@ -4903,7 +4859,7 @@ const GUIDE_DATA = {
         const fr = GUIDE_DATA.funRaces.find(r => r.id === timerState.activeRaceId);
         const ok = await confirmAction({
           title: '確定重置本場計時與成績？',
-          desc: '將清空「' + (fr ? fr.gradeLabel + '《' + fr.title + '》' : '本場') + '」的主控碼表與甲～戊 5 班所有時間、違規次數與備註。',
+          desc: '將清空「' + (fr ? fr.gradeLabel + '《' + fr.title + '》' : '本場') + '」的主控碼表與甲～戊 5 班所有時間與違規次數。',
           okText: '確定重置本場'
         });
         if (!ok) return;
@@ -4943,11 +4899,11 @@ const GUIDE_DATA = {
         const classKey = clearBtn.dataset.laneClear;
         const ok = await confirmAction({
           title: '清除「' + classKey + '班」本場紀錄？',
-          desc: '將清除該班的碼表時間、+5 秒違規次數與備註。',
+          desc: '將清除該班的碼表時間與 +5 秒違規次數。',
           okText: '確定清除'
         });
         if (!ok) return;
-        timerState.races[timerState.activeRaceId].lanes[classKey] = { rawMs: null, penalties: 0, note: '' };
+        timerState.races[timerState.activeRaceId].lanes[classKey] = { rawMs: null, penalties: 0 };
         saveTimerState();
         renderTimerPanel();
         return;
@@ -4966,28 +4922,6 @@ const GUIDE_DATA = {
 
       if (e.target.closest('[data-copy-race-broadcast]')) {
         copyTextToClipboard(buildRaceBroadcastText(timerState.activeRaceId), '已複製本場播報成績文字！');
-        return;
-      }
-
-      if (e.target.closest('[data-copy-all-broadcast]')) {
-        const allText = GUIDE_DATA.funRaces.map(fr => buildRaceBroadcastText(fr.id)).join('\n\n');
-        copyTextToClipboard(allText, '已複製全 6 場播報總表文字！');
-        return;
-      }
-
-      if (e.target.closest('[data-export-csv]')) {
-        exportCsvScores();
-        return;
-      }
-
-      if (e.target.closest('[data-export-json]')) {
-        exportJsonBackup();
-        return;
-      }
-
-      if (e.target.closest('[data-import-json]')) {
-        const fileEl = document.getElementById('timer-json-file');
-        if (fileEl) fileEl.click();
       }
     });
   }
