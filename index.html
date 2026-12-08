@@ -993,6 +993,40 @@
   .track-rules-grid .meta-box:nth-child(3) { background: var(--yamabuki-soft); }
   .track-rules-grid .meta-box:nth-child(4) { background: var(--coral-soft); }
 
+  .relay-rules-cap {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-block-end: 0.45rem;
+  }
+
+  .relay-rules-list {
+    margin-block-end: 0.85rem;
+  }
+
+  .penalty-badge {
+    display: inline-block;
+    padding: 0.06rem 0.48rem;
+    border-radius: 999px;
+    background: var(--yamabuki);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    margin-inline-end: 0.25rem;
+    vertical-align: baseline;
+  }
+
+  .penalty-badge.is-heavy {
+    background: var(--coral);
+  }
+
+  .penalty-badge.is-dq {
+    background: var(--ink);
+    color: var(--bg-washi);
+  }
+
   .table-wrapper {
     overflow: auto;
     max-inline-size: 100%;
@@ -3205,9 +3239,18 @@ const GUIDE_DATA = {
         '<h3 class="section-title"><span class="section-title-text"><span class="keep-phrase">🏃 一二年級 50 公尺跑走 ＆</span> <span class="keep-phrase">三～五年級大隊接力決賽規則</span></span></h3>' +
         '<div class="track-rules-grid">' +
           '<div class="meta-box"><strong>⚡ 11:00–11:20｜一、二年級 50 公尺跑走</strong>於六道紫色橡膠跑道 50m 標線直道進行，依第 1–6 道起跑至終點領取獎品後依序離道。</div>' +
-          '<div class="meta-box"><strong>👥 11:20–11:50｜大隊接力棒次編制</strong>每班 16 人：女生 8 人（前 8 棒）、男生 8 人（後 8 棒），前三名班級頒發榮譽錦旗。</div>' +
+          '<div class="meta-box"><strong>👥 11:20–11:50｜大隊接力編制與記錄</strong>每班 16 人（女前 8 棒、男後 8 棒），前三名頒發錦旗；舞台前（單→雙）與翹翹板前（雙→單）彎道各採 1 攝影＋1 舉旗記錄。</div>' +
           '<div class="meta-box"><strong>📐 搶道與右側超越規則</strong>三、四年級每人跑半圈（第 3 棒搶第 1 道）；五年級每人跑全圈（第 2 棒搶第 1 道）；超車一律從前方選手「右側（外側跑道）」超越。</div>' +
-          '<div class="meta-box"><strong>📋 大隊接力檢錄與注意事項</strong>檢錄組核對各班 16 棒名冊與號碼衣並帶隊進道；傳接棒須於接力區內完成（不可超區、掉棒原地撿回），交棒後迅速離道；彎道分舞台前（單→雙）與翹翹板前（雙→單）各採 1 攝影＋1 舉旗記錄。</div>' +
+          '<div class="meta-box"><strong>📍 20m 接力區與棒次排列</strong>接力區長 20 公尺，僅限區內起跑、助跑與傳接（準備位於入口線後）；第 2 棒依檢錄單排列，第 3 棒起依前一棒出區先後「由內到外」排列。</div>' +
+        '</div>' +
+        '<div class="relay-rules-cap">⚠️ 大隊接力執法判定與罰則</div>' +
+        '<div class="penalty-list relay-rules-list">' +
+          '<div class="penalty-item"><span class="penalty-badge">+5 秒</span><span class="keep-phrase"><strong>接力區外傳接：</strong></span>區內判定以「接力棒位置」為準（非身體位置），區外傳接棒每隊加總 5 秒。</div>' +
+          '<div class="penalty-item"><span class="penalty-badge">+5 秒</span><span class="keep-phrase"><strong>改變接棒順序：</strong></span>接棒選手不可改變原於接力區起點處排列的順序，違規每隊加總 5 秒。</div>' +
+          '<div class="penalty-item"><span class="penalty-badge">+5 秒</span><span class="keep-phrase"><strong>彎道踩踏內線：</strong></span>選手於彎道跑道時踩到內線，每次加總 5 秒。</div>' +
+          '<div class="penalty-item"><span class="penalty-badge">+5 秒</span><span class="keep-phrase"><strong>掉棒未依規拾回：</strong></span>須全程手持接力棒；掉棒須由掉棒者親自拾回（可離道拾棒，但不可減少應跑距離或妨礙他隊選手），違規每隊加總 5 秒。</div>' +
+          '<div class="penalty-item"><span class="penalty-badge is-heavy">+20 秒</span><span class="keep-phrase"><strong>離道妨礙他隊：</strong></span>接棒前、傳棒後應留各自跑道或接力區直到跑道通暢；離位或離道致妨礙他隊比賽，每隊加總 20 秒。</div>' +
+          '<div class="penalty-item"><span class="penalty-badge is-dq">取消資格</span><span class="keep-phrase"><strong>外力協助選手：</strong></span>用手推動或以其他方法（如場外陪跑）協助選手者，取消該隊資格。</div>' +
         '</div>' +
         '<div class="svg-wrap"><div class="svg-cap">📍 大隊接力六道紫色跑道、搶道線與接力區示意圖</div>' + buildRelaySvg() + '</div>' +
       '</section>' +
