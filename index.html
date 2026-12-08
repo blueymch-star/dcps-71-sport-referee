@@ -137,17 +137,81 @@
     max-width: 1120px;
     margin-inline: auto;
     padding-inline: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .tab-nav-btn {
+    appearance: none;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: var(--border-ink-thin);
+    background: var(--yamabuki);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-pop-sm);
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .tab-nav-btn[hidden] {
+    display: none;
+  }
+
+  .tab-nav-btn:hover {
+    background: var(--coral);
+    transform: translate(-1px, -1px);
+  }
+
+  .tab-nav-btn:active {
+    transform: translate(1px, 1px);
+  }
+
+  @media (max-width: 640px) {
+    .tab-nav-btn {
+      display: none !important;
+    }
   }
 
   .tablist-scroller {
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 0.4rem;
     padding-block: 0.55rem;
     overflow-x: auto;
     scrollbar-width: none;
-    scroll-snap-type: inline proximity;
-    scroll-padding-inline: 0.75rem;
+    scroll-padding-inline: 1.5rem;
+    --fade-size: 2rem;
+    --fade-start: 0px;
+    --fade-end: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+  }
+
+  @media (pointer: coarse) {
+    .tablist-scroller {
+      scroll-snap-type: inline proximity;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tablist-scroller.is-overflowing {
+      cursor: grab;
+    }
+    .tablist-scroller.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
   }
 
   .tablist-scroller::-webkit-scrollbar {
@@ -1540,11 +1604,13 @@
 
 <nav class="tabs-shell" aria-label="工作人員與總覽分頁">
   <div class="tabs-container">
+    <button type="button" class="tab-nav-btn" id="tab-scroll-prev" aria-label="向左捲動分頁" hidden>◀</button>
     <div class="tablist-scroller" id="tablist" role="tablist" aria-label="活動組工作人員分頁">
       <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0" data-key="overview">
         <span class="tab-dot"></span>📋 全場總覽
       </button>
     </div>
+    <button type="button" class="tab-nav-btn" id="tab-scroll-next" aria-label="向右捲動分頁" hidden>▶</button>
   </div>
 </nav>
 
@@ -3461,6 +3527,20 @@ const GUIDE_DATA = {
 
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
   const panels = Array.from(stage.querySelectorAll('[role="tabpanel"]'));
+  const prevTabBtn = document.getElementById('tab-scroll-prev');
+  const nextTabBtn = document.getElementById('tab-scroll-next');
+
+  function updateTabScrollUI() {
+    const maxScroll = Math.max(0, tablist.scrollWidth - tablist.clientWidth);
+    const hasOverflow = maxScroll > 2;
+    const canPrev = tablist.scrollLeft > 2;
+    const canNext = tablist.scrollLeft < maxScroll - 2;
+    tablist.classList.toggle('is-overflowing', hasOverflow);
+    tablist.style.setProperty('--fade-start', canPrev ? '2rem' : '0px');
+    tablist.style.setProperty('--fade-end', canNext ? '2rem' : '0px');
+    if (prevTabBtn) prevTabBtn.hidden = !canPrev;
+    if (nextTabBtn) nextTabBtn.hidden = !canNext;
+  }
 
   function activateTab(key, updateUrl) {
     const targetTab = tabs.find(t => t.dataset.key === key) || tabs[0];
@@ -3484,6 +3564,7 @@ const GUIDE_DATA = {
     });
 
     targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    requestAnimationFrame(updateTabScrollUI);
 
     if (updateUrl) {
       try {
@@ -3495,7 +3576,76 @@ const GUIDE_DATA = {
     }
   }
 
+  let dragActive = false;
+  let dragMoved = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let suppressTabClick = false;
+
+  tablist.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (tablist.scrollWidth <= tablist.clientWidth) return;
+    dragActive = true;
+    dragMoved = false;
+    dragStartX = e.clientX;
+    dragStartScroll = tablist.scrollLeft;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!dragActive) return;
+    const dx = e.clientX - dragStartX;
+    if (!dragMoved && Math.abs(dx) > 5) {
+      dragMoved = true;
+      tablist.classList.add('is-dragging');
+    }
+    if (dragMoved) {
+      tablist.scrollLeft = dragStartScroll - dx;
+    }
+  });
+
+  function endTabDrag() {
+    if (!dragActive) return;
+    if (dragMoved) {
+      suppressTabClick = true;
+      setTimeout(() => { suppressTabClick = false; }, 0);
+    }
+    dragActive = false;
+    dragMoved = false;
+    tablist.classList.remove('is-dragging');
+  }
+
+  window.addEventListener('pointerup', endTabDrag);
+  window.addEventListener('pointercancel', endTabDrag);
+
+  tablist.addEventListener('wheel', (e) => {
+    if (tablist.scrollWidth <= tablist.clientWidth) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.deltaY !== 0) {
+      e.preventDefault();
+      tablist.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
+  tablist.addEventListener('scroll', updateTabScrollUI, { passive: true });
+  window.addEventListener('resize', updateTabScrollUI, { passive: true });
+
+  if (prevTabBtn) {
+    prevTabBtn.addEventListener('click', () => {
+      tablist.scrollBy({ left: -Math.max(200, tablist.clientWidth * 0.55), behavior: 'smooth' });
+    });
+  }
+  if (nextTabBtn) {
+    nextTabBtn.addEventListener('click', () => {
+      tablist.scrollBy({ left: Math.max(200, tablist.clientWidth * 0.55), behavior: 'smooth' });
+    });
+  }
+
   tablist.addEventListener('click', (e) => {
+    if (suppressTabClick) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressTabClick = false;
+      return;
+    }
     const tab = e.target.closest('[role="tab"]');
     if (!tab) return;
     activateTab(tab.dataset.key, true);
@@ -3617,6 +3767,11 @@ const GUIDE_DATA = {
       obs.observe(first);
       obs.observe(last);
     }
+  }
+
+  updateTabScrollUI();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateTabScrollUI).catch(() => {});
   }
 
   try {
