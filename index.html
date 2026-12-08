@@ -4474,11 +4474,16 @@ const GUIDE_DATA = {
     };
   }
 
-  function rankLabelHtml(rank) {
-    if (!rank) return '<span class="lane-rank-badge">待記錄</span>';
+  function rankBadgeMeta(rank) {
+    if (!rank) return { cls: 'lane-rank-badge', text: '待記錄' };
     const medal = rank === 1 ? '🥇 ' : (rank === 2 ? '🥈 ' : (rank === 3 ? '🥉 ' : ''));
-    const cls = rank <= 3 ? ' is-podium-' + rank : '';
-    return '<span class="lane-rank-badge' + cls + '">' + medal + '第 ' + rank + ' 名</span>';
+    const podiumCls = rank <= 3 ? ' is-podium-' + rank : '';
+    return { cls: 'lane-rank-badge' + podiumCls, text: medal + '第 ' + rank + ' 名' };
+  }
+
+  function rankLabelHtml(rank) {
+    const meta = rankBadgeMeta(rank);
+    return '<span class="' + meta.cls + '">' + meta.text + '</span>';
   }
 
   function shortPenaltyText(text) {
@@ -4591,106 +4596,68 @@ const GUIDE_DATA = {
     }
   }
 
-  function renderTimerPanel() {
+  function clearLaneTimeError(raceId, classKey) {
+    const laneCard = document.querySelector('#timer-mount [data-lane-card="' + classKey + '"]');
+    if (!laneCard) return;
+    const inputEl = laneCard.querySelector('[data-lane-time]');
+    const errEl = laneCard.querySelector('[data-lane-err]');
+    if (inputEl) inputEl.removeAttribute('aria-invalid');
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.hidden = true;
+    }
+  }
+
+  function ensureTimerPanelShell() {
     const mount = document.getElementById('timer-mount');
-    if (!mount) return;
-    const activeRace = GUIDE_DATA.funRaces.find(r => r.id === timerState.activeRaceId) || GUIDE_DATA.funRaces[0];
-    timerState.activeRaceId = activeRace.id;
-    const rs = timerState.races[activeRace.id] || createEmptyRaceState();
-    const elapsedNow = getRaceElapsedMs(rs, Date.now());
-    const ranking = computeRaceRanking(activeRace.id);
-    const hasElapsed = elapsedNow > 0 || rs.running;
+    if (!mount) return null;
+    if (mount.dataset.initialized === '1') return mount;
 
-    const raceButtonsHtml = GUIDE_DATA.funRaces.map(fr => {
-      const rState = timerState.races[fr.id];
-      const rRank = computeRaceRanking(fr.id);
-      const isSelected = fr.id === activeRace.id;
-      let badgeHtml = '<span class="race-pick-badge">' + rRank.recordedCount + '/5</span>';
-      if (rState && rState.running) {
-        badgeHtml = '<span class="race-pick-badge is-running">● 計時</span>';
-      } else if (rRank.recordedCount === FUN_CLASSES.length) {
-        badgeHtml = '<span class="race-pick-badge is-done">✓ 5/5</span>';
-      }
-      return '<button type="button" class="race-pick-btn" data-pick-race="' + esc(fr.id) + '" aria-pressed="' + String(isSelected) + '">' +
-        '<span class="race-pick-top"><span>' + esc(fr.time + ' · ' + fr.gradeLabel.replace('年級', '年')) + '</span>' + badgeHtml + '</span>' +
+    const raceButtonsHtml = GUIDE_DATA.funRaces.map(fr =>
+      '<button type="button" class="race-pick-btn" data-pick-race="' + esc(fr.id) + '" aria-pressed="false">' +
+        '<span class="race-pick-top"><span>' + esc(fr.time + ' · ' + fr.gradeLabel.replace('年級', '年')) + '</span><span class="race-pick-badge" data-race-badge="' + esc(fr.id) + '">0/5</span></span>' +
         '<span class="race-pick-title">' + esc(fr.title) + '</span>' +
-      '</button>';
-    }).join('');
-
-    const penaltyRefHtml = activeRace.penalties.map(p =>
-      '<span class="penalty-ref-pill">⚠️ ' + esc(shortPenaltyText(p)) + '</span>'
+      '</button>'
     ).join('');
 
-    const statusText = rs.running ? '計時進行中' : (elapsedNow > 0 ? '已暫停' : '待機就緒');
-    const statusCls = rs.running ? ' is-running' : (elapsedNow > 0 ? ' is-paused' : '');
-    const startBtnText = rs.running ? '⏱️ 計時進行中' : (elapsedNow > 0 ? '▶ 繼續計時' : '📣 鳴槍起跑');
-
-    const laneCardsHtml = FUN_CLASSES.map(c => {
-      const item = ranking.byClass[c.key];
-      const isRecorded = item.rawMs !== null;
-      const cardCls = 'lane-card' + (isRecorded ? ' is-recorded' : '') + (item.rank === 1 ? ' is-rank-1' : '');
-      const inputId = 'time-in-' + activeRace.id + '-' + c.key;
-      const errId = 'time-err-' + activeRace.id + '-' + c.key;
-      const stopLabel = isRecorded ? '↺ 重停覆寫' : '⏹ 停錶記錄';
-
-      return '<article class="' + cardCls + '" data-lane-card="' + esc(c.key) + '">' +
+    const laneCardsHtml = FUN_CLASSES.map(c =>
+      '<article class="lane-card" data-lane-card="' + esc(c.key) + '">' +
         '<div class="lane-head">' +
           '<div class="lane-title-group">' +
             '<span class="lane-class-badge">' + esc(c.label) + '</span>' +
             '<span class="lane-judge">' + esc(c.judge) + '</span>' +
           '</div>' +
-          rankLabelHtml(item.rank) +
+          '<span class="lane-rank-badge" data-lane-rank-badge="' + esc(c.key) + '">待記錄</span>' +
         '</div>' +
         '<div class="lane-controls-grid">' +
           '<div class="lane-stop-row">' +
-            '<button type="button" class="btn btn-stop lane-stop-btn" data-lane-stop="' + esc(c.key) + '"' + (!hasElapsed && !isRecorded ? ' disabled' : '') + '>' + stopLabel + '</button>' +
-            '<button type="button" class="btn lane-clear-btn" data-lane-clear="' + esc(c.key) + '" aria-label="清除' + esc(c.label) + '成績" title="清除' + esc(c.label) + '成績"' + (!isRecorded && !item.penalties ? ' disabled' : '') + '>✕</button>' +
+            '<button type="button" class="btn btn-stop lane-stop-btn" data-lane-stop="' + esc(c.key) + '">⏹ 停錶記錄</button>' +
+            '<button type="button" class="btn lane-clear-btn" data-lane-clear="' + esc(c.key) + '" aria-label="清除' + esc(c.label) + '成績" title="清除' + esc(c.label) + '成績">✕</button>' +
           '</div>' +
           '<div class="lane-field">' +
-            '<label for="' + esc(inputId) + '" class="visually-hidden">' + esc(c.label) + '碼表時間（MM:SS.cc 或秒數）</label>' +
-            '<input type="text" id="' + esc(inputId) + '" class="lane-input is-time" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="01:23.45" value="' + (isRecorded ? esc(formatMs(item.rawMs)) : '') + '" data-lane-time="' + esc(c.key) + '" aria-describedby="' + esc(errId) + '">' +
-            '<div id="' + esc(errId) + '" class="lane-field-error" role="alert" hidden></div>' +
+            '<label data-lane-label="' + esc(c.key) + '" class="visually-hidden">' + esc(c.label) + '碼表時間（MM:SS.cc 或秒數）</label>' +
+            '<input type="text" class="lane-input is-time" inputmode="decimal" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="01:23.45" value="" data-lane-time="' + esc(c.key) + '">' +
+            '<div class="lane-field-error" role="alert" data-lane-err="' + esc(c.key) + '" hidden></div>' +
           '</div>' +
           '<div class="penalty-stepper" role="group" aria-label="' + esc(c.label) + ' +5 秒違規計次">' +
-            '<button type="button" class="stepper-btn" data-pen-delta="-1" data-lane="' + esc(c.key) + '" aria-label="減少一次' + esc(c.label) + '違規"' + (item.penalties <= 0 ? ' disabled' : '') + '>－</button>' +
-            '<div class="stepper-value">違規 <strong>' + item.penalties + '</strong> 次<span class="penalty-sec">（+' + (item.penalties * 5) + 's）</span></div>' +
+            '<button type="button" class="stepper-btn" data-pen-delta="-1" data-lane="' + esc(c.key) + '" aria-label="減少一次' + esc(c.label) + '違規">－</button>' +
+            '<div class="stepper-value" data-lane-pen-val="' + esc(c.key) + '"></div>' +
             '<button type="button" class="stepper-btn" data-pen-delta="1" data-lane="' + esc(c.key) + '" aria-label="增加一次' + esc(c.label) + '違規＋5秒">＋</button>' +
           '</div>' +
           '<div class="lane-final-bar">' +
-            '<span>' + (isRecorded ? '原始 ' + formatMs(item.rawMs) + (item.penalties ? ' +' + (item.penalties * 5) + 's' : '') : '最終成績') + '</span>' +
-            '<span class="lane-final-total">' + formatMs(item.finalMs) + '</span>' +
+            '<span data-lane-final-sub="' + esc(c.key) + '">最終成績</span>' +
+            '<span class="lane-final-total" data-lane-final-total="' + esc(c.key) + '">--:--.--</span>' +
           '</div>' +
         '</div>' +
-      '</article>';
-    }).join('');
+      '</article>'
+    ).join('');
 
-    const rankRowsHtml = ranking.ordered.map(item => {
-      const rowCls = item.rank && item.rank <= 3 ? ' class="is-highlight"' : '';
-      return '<tr' + rowCls + '>' +
-        '<th scope="row">' + rankLabelHtml(item.rank) + '</th>' +
-        '<td><strong>' + esc(item.classLabel) + '</strong> <span class="lane-judge">（' + esc(item.judge) + '）</span></td>' +
-        '<td class="rank-cell-time">' + formatMs(item.rawMs) + '</td>' +
-        '<td>' + (item.penalties > 0 ? '<span class="penalty-badge">+' + (item.penalties * 5) + ' 秒</span>（' + item.penalties + ' 次）' : '0 次') + '</td>' +
-        '<td class="rank-cell-time">' + formatMs(item.finalMs) + '</td>' +
-      '</tr>';
-    }).join('');
-
-    const summaryAllRowsHtml = GUIDE_DATA.funRaces.map(fr => {
-      const rRank = computeRaceRanking(fr.id);
-      const isCur = fr.id === activeRace.id;
-      const cells = FUN_CLASSES.map(c => {
-        const it = rRank.byClass[c.key];
-        if (it.finalMs === null) return '<td><span class="lane-judge">—</span></td>';
-        const rCls = it.rank <= 3 ? ' is-podium-' + it.rank : '';
-        const medal = it.rank === 1 ? '🥇' : (it.rank === 2 ? '🥈' : (it.rank === 3 ? '🥉' : ''));
-        const penTxt = it.penalties > 0 ? ' <span class="lane-judge">(+' + (it.penalties * 5) + 's)</span>' : '';
-        return '<td><span class="summary-cell-rank' + rCls + '">' + medal + it.rank + '</span><span class="rank-cell-time">' + formatMs(it.finalMs) + '</span>' + penTxt + '</td>';
-      }).join('');
-      return '<tr' + (isCur ? ' class="is-highlight"' : '') + '>' +
+    const summaryAllRowsHtml = GUIDE_DATA.funRaces.map(fr =>
+      '<tr data-summary-race="' + esc(fr.id) + '">' +
         '<th scope="row"><button type="button" class="summary-cell-btn" data-pick-race="' + esc(fr.id) + '">' + esc(fr.time + ' ' + fr.gradeLabel) + '<br>《' + esc(fr.title) + '》</button></th>' +
-        cells +
-      '</tr>';
-    }).join('');
+        FUN_CLASSES.map(c => '<td data-summary-cell="' + esc(fr.id + ':' + c.key) + '"></td>').join('') +
+      '</tr>'
+    ).join('');
 
     mount.innerHTML =
       '<section class="timer-cockpit-card no-print" aria-label="趣味競賽計時場次與工具">' +
@@ -4705,28 +4672,28 @@ const GUIDE_DATA = {
         '</div>' +
         '<div class="timer-race-selector" role="group" aria-label="趣味競賽場次選擇">' + raceButtonsHtml + '</div>' +
         '<details class="timer-rules-toggle">' +
-          '<summary>📖 ' + esc(activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》') + ' 停錶依據與 +5 秒違規提示</summary>' +
+          '<summary data-timer-rule-summary></summary>' +
           '<div class="timer-rule-body">' +
-            '<div><strong>⏱️ 停錶依據：</strong>' + esc(activeRace.timingRule) + '</div>' +
-            '<div class="penalty-chips-row"><span class="penalty-chip-label">+5 秒違規：</span>' + penaltyRefHtml + '</div>' +
+            '<div><strong>⏱️ 停錶依據：</strong><span data-timer-rule-text></span></div>' +
+            '<div class="penalty-chips-row" data-timer-penalty-row></div>' +
           '</div>' +
         '</details>' +
       '</section>' +
 
       '<section class="timer-master-card no-print" aria-label="主控碼表">' +
         '<div class="timer-clock-group">' +
-          '<div class="timer-clock-display" id="timer-main-clock" aria-live="off">' + formatMs(elapsedNow) + '</div>' +
+          '<div class="timer-clock-display" id="timer-main-clock" aria-live="off">--:--.--</div>' +
           '<div class="timer-master-meta">' +
             '<div class="timer-master-meta-row">' +
-              '<span class="timer-status-pill' + statusCls + '">' + esc(statusText) + '</span>' +
-              '<span class="timer-race-name-mini">' + esc(activeRace.gradeLabel + '《' + activeRace.title + '》') + '</span>' +
+              '<span class="timer-status-pill" data-timer-status>待機就緒</span>' +
+              '<span class="timer-race-name-mini" data-timer-race-name></span>' +
             '</div>' +
-            '<div class="lane-judge">已記錄 ' + ranking.recordedCount + ' / 5 班（重整不中斷計時）</div>' +
+            '<div class="lane-judge" data-timer-recorded-count></div>' +
           '</div>' +
         '</div>' +
         '<div class="timer-master-actions">' +
-          '<button type="button" class="btn btn-lg btn-start" data-timer-start' + (rs.running ? ' disabled' : '') + '>' + startBtnText + '</button>' +
-          '<button type="button" class="btn btn-lg" data-timer-pause' + (!rs.running ? ' disabled' : '') + '>⏸ 暫停</button>' +
+          '<button type="button" class="btn btn-lg btn-start" data-timer-start>📣 鳴槍起跑</button>' +
+          '<button type="button" class="btn btn-lg" data-timer-pause>⏸ 暫停</button>' +
           '<button type="button" class="btn btn-lg btn-danger-soft" data-timer-reset>🔄 重置本場</button>' +
         '</div>' +
       '</section>' +
@@ -4743,11 +4710,11 @@ const GUIDE_DATA = {
       '</section>' +
 
       '<section class="section-card">' +
-        '<h3 class="section-title"><span class="section-title-text"><span class="keep-phrase">🏆 本場即時成績名次表：</span><span class="keep-phrase">' + esc(activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》') + '</span></span></h3>' +
+        '<h3 class="section-title"><span class="section-title-text"><span class="keep-phrase">🏆 本場即時成績名次表：</span><span class="keep-phrase" data-rank-title></span></span></h3>' +
         '<div tabindex="0" role="region" aria-label="本場即時成績名次表" class="table-wrapper">' +
           '<table class="rank-table">' +
             '<thead><tr><th>名次</th><th>班級／裁判</th><th>原始碼表</th><th>+5 秒違規</th><th>最終成績</th></tr></thead>' +
-            '<tbody>' + rankRowsHtml + '</tbody>' +
+            '<tbody data-rank-tbody></tbody>' +
           '</table>' +
         '</div>' +
       '</section>' +
@@ -4762,8 +4729,188 @@ const GUIDE_DATA = {
         '</div>' +
       '</section>';
 
+    mount.dataset.initialized = '1';
+    return mount;
+  }
+
+  function renderTimerPanel(anchorEl) {
+    const anchorTopBefore = anchorEl ? anchorEl.getBoundingClientRect().top : null;
+    const mount = ensureTimerPanelShell();
+    if (!mount) return;
+    const activeRace = GUIDE_DATA.funRaces.find(r => r.id === timerState.activeRaceId) || GUIDE_DATA.funRaces[0];
+    timerState.activeRaceId = activeRace.id;
+    const raceChanged = mount.dataset.renderedRaceId !== activeRace.id;
+    mount.dataset.renderedRaceId = activeRace.id;
+    const rs = timerState.races[activeRace.id] || createEmptyRaceState();
+    const elapsedNow = getRaceElapsedMs(rs, Date.now());
+    const ranking = computeRaceRanking(activeRace.id);
+    const hasElapsed = elapsedNow > 0 || rs.running;
+
+    GUIDE_DATA.funRaces.forEach(fr => {
+      const rState = timerState.races[fr.id];
+      const rRank = computeRaceRanking(fr.id);
+      const isSelected = fr.id === activeRace.id;
+      const pickBtn = mount.querySelector('.race-pick-btn[data-pick-race="' + fr.id + '"]');
+      if (pickBtn) pickBtn.setAttribute('aria-pressed', String(isSelected));
+      const badgeEl = mount.querySelector('[data-race-badge="' + fr.id + '"]');
+      if (badgeEl) {
+        if (rState && rState.running) {
+          badgeEl.className = 'race-pick-badge is-running';
+          badgeEl.textContent = '● 計時';
+        } else if (rRank.recordedCount === FUN_CLASSES.length) {
+          badgeEl.className = 'race-pick-badge is-done';
+          badgeEl.textContent = '✓ 5/5';
+        } else {
+          badgeEl.className = 'race-pick-badge';
+          badgeEl.textContent = rRank.recordedCount + '/5';
+        }
+      }
+    });
+
+    const ruleSummaryEl = mount.querySelector('[data-timer-rule-summary]');
+    if (ruleSummaryEl) {
+      ruleSummaryEl.textContent = '📖 ' + activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》 停錶依據與 +5 秒違規提示';
+    }
+    const ruleTextEl = mount.querySelector('[data-timer-rule-text]');
+    if (ruleTextEl) ruleTextEl.textContent = activeRace.timingRule;
+    const penaltyRowEl = mount.querySelector('[data-timer-penalty-row]');
+    if (penaltyRowEl) {
+      const penaltyRefHtml = activeRace.penalties.map(p =>
+        '<span class="penalty-ref-pill">⚠️ ' + esc(shortPenaltyText(p)) + '</span>'
+      ).join('');
+      penaltyRowEl.innerHTML = '<span class="penalty-chip-label">+5 秒違規：</span>' + penaltyRefHtml;
+    }
+
+    const statusText = rs.running ? '計時進行中' : (elapsedNow > 0 ? '已暫停' : '待機就緒');
+    const statusCls = rs.running ? ' is-running' : (elapsedNow > 0 ? ' is-paused' : '');
+    const startBtnText = rs.running ? '⏱️ 計時進行中' : (elapsedNow > 0 ? '▶ 繼續計時' : '📣 鳴槍起跑');
+
+    const statusEl = mount.querySelector('[data-timer-status]');
+    if (statusEl) {
+      statusEl.className = 'timer-status-pill' + statusCls;
+      statusEl.textContent = statusText;
+    }
+    const raceNameEl = mount.querySelector('[data-timer-race-name]');
+    if (raceNameEl) raceNameEl.textContent = activeRace.gradeLabel + '《' + activeRace.title + '》';
+    const recordedCountEl = mount.querySelector('[data-timer-recorded-count]');
+    if (recordedCountEl) recordedCountEl.textContent = '已記錄 ' + ranking.recordedCount + ' / 5 班（重整不中斷計時）';
+
+    const startBtn = mount.querySelector('[data-timer-start]');
+    if (startBtn) {
+      startBtn.disabled = !!rs.running;
+      startBtn.textContent = startBtnText;
+    }
+    const pauseBtn = mount.querySelector('[data-timer-pause]');
+    if (pauseBtn) pauseBtn.disabled = !rs.running;
+
+    FUN_CLASSES.forEach(c => {
+      const item = ranking.byClass[c.key];
+      const isRecorded = item.rawMs !== null;
+      const card = mount.querySelector('[data-lane-card="' + c.key + '"]');
+      if (!card) return;
+      card.classList.toggle('is-recorded', isRecorded);
+      card.classList.toggle('is-rank-1', item.rank === 1);
+
+      const rankBadge = card.querySelector('[data-lane-rank-badge="' + c.key + '"]');
+      if (rankBadge) {
+        const meta = rankBadgeMeta(item.rank);
+        rankBadge.className = meta.cls;
+        rankBadge.textContent = meta.text;
+      }
+
+      const stopBtn = card.querySelector('[data-lane-stop="' + c.key + '"]');
+      if (stopBtn) {
+        stopBtn.disabled = !hasElapsed && !isRecorded;
+        stopBtn.textContent = isRecorded ? '↺ 重停覆寫' : '⏹ 停錶記錄';
+      }
+
+      const clearBtn = card.querySelector('[data-lane-clear="' + c.key + '"]');
+      if (clearBtn) clearBtn.disabled = !isRecorded && !item.penalties;
+
+      const inputId = 'time-in-' + activeRace.id + '-' + c.key;
+      const errId = 'time-err-' + activeRace.id + '-' + c.key;
+      const labelEl = card.querySelector('[data-lane-label="' + c.key + '"]');
+      if (labelEl) labelEl.htmlFor = inputId;
+
+      const errEl = card.querySelector('[data-lane-err="' + c.key + '"]');
+      if (errEl) errEl.id = errId;
+
+      const inputEl = card.querySelector('[data-lane-time="' + c.key + '"]');
+      if (inputEl) {
+        inputEl.id = inputId;
+        inputEl.setAttribute('aria-describedby', errId);
+        if (raceChanged) {
+          inputEl.removeAttribute('aria-invalid');
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.hidden = true;
+          }
+          inputEl.value = isRecorded ? formatMs(item.rawMs) : '';
+        } else if (!inputEl.hasAttribute('aria-invalid') && document.activeElement !== inputEl) {
+          inputEl.value = isRecorded ? formatMs(item.rawMs) : '';
+        }
+      }
+
+      const minusBtn = card.querySelector('[data-pen-delta="-1"]');
+      if (minusBtn) minusBtn.disabled = item.penalties <= 0;
+      const penValEl = card.querySelector('[data-lane-pen-val="' + c.key + '"]');
+      if (penValEl) {
+        penValEl.innerHTML = '違規 <strong>' + item.penalties + '</strong> 次<span class="penalty-sec">（+' + (item.penalties * 5) + 's）</span>';
+      }
+
+      const finalSubEl = card.querySelector('[data-lane-final-sub="' + c.key + '"]');
+      if (finalSubEl) {
+        finalSubEl.textContent = isRecorded ? '原始 ' + formatMs(item.rawMs) + (item.penalties ? ' +' + (item.penalties * 5) + 's' : '') : '最終成績';
+      }
+      const finalTotalEl = card.querySelector('[data-lane-final-total="' + c.key + '"]');
+      if (finalTotalEl) finalTotalEl.textContent = formatMs(item.finalMs);
+    });
+
+    const rankTitleEl = mount.querySelector('[data-rank-title]');
+    if (rankTitleEl) rankTitleEl.textContent = activeRace.time + ' ' + activeRace.gradeLabel + '《' + activeRace.title + '》';
+
+    const rankTbody = mount.querySelector('[data-rank-tbody]');
+    if (rankTbody) {
+      rankTbody.innerHTML = ranking.ordered.map(item => {
+        const rowCls = item.rank && item.rank <= 3 ? ' class="is-highlight"' : '';
+        return '<tr' + rowCls + '>' +
+          '<th scope="row">' + rankLabelHtml(item.rank) + '</th>' +
+          '<td><strong>' + esc(item.classLabel) + '</strong> <span class="lane-judge">（' + esc(item.judge) + '）</span></td>' +
+          '<td class="rank-cell-time">' + formatMs(item.rawMs) + '</td>' +
+          '<td>' + (item.penalties > 0 ? '<span class="penalty-badge">+' + (item.penalties * 5) + ' 秒</span>（' + item.penalties + ' 次）' : '0 次') + '</td>' +
+          '<td class="rank-cell-time">' + formatMs(item.finalMs) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    GUIDE_DATA.funRaces.forEach(fr => {
+      const rRank = computeRaceRanking(fr.id);
+      const isCur = fr.id === activeRace.id;
+      const tr = mount.querySelector('tr[data-summary-race="' + fr.id + '"]');
+      if (tr) tr.classList.toggle('is-highlight', isCur);
+      FUN_CLASSES.forEach(c => {
+        const td = mount.querySelector('[data-summary-cell="' + fr.id + ':' + c.key + '"]');
+        if (!td) return;
+        const it = rRank.byClass[c.key];
+        if (it.finalMs === null) {
+          td.innerHTML = '<span class="lane-judge">—</span>';
+        } else {
+          const rCls = it.rank <= 3 ? ' is-podium-' + it.rank : '';
+          const medal = it.rank === 1 ? '🥇' : (it.rank === 2 ? '🥈' : (it.rank === 3 ? '🥉' : ''));
+          const penTxt = it.penalties > 0 ? ' <span class="lane-judge">(+' + (it.penalties * 5) + 's)</span>' : '';
+          td.innerHTML = '<span class="summary-cell-rank' + rCls + '">' + medal + it.rank + '</span><span class="rank-cell-time">' + formatMs(it.finalMs) + '</span>' + penTxt;
+        }
+      });
+    });
+
     updateTimerTabDot();
     syncTimerTick();
+
+    if (anchorEl && anchorTopBefore !== null && anchorEl.isConnected) {
+      const anchorTopAfter = anchorEl.getBoundingClientRect().top;
+      const delta = anchorTopAfter - anchorTopBefore;
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    }
   }
 
   function handleTimerTimeInputCommit(inputEl) {
@@ -4787,6 +4934,7 @@ const GUIDE_DATA = {
     }
     if (rs.lanes[classKey].rawMs !== parsed.ms) {
       rs.lanes[classKey].rawMs = parsed.ms;
+      inputEl.value = parsed.ms !== null ? formatMs(parsed.ms) : '';
       saveTimerState();
       renderTimerPanel();
     } else if (parsed.ms !== null) {
@@ -4827,35 +4975,38 @@ const GUIDE_DATA = {
         if (nextId !== timerState.activeRaceId) {
           timerState.activeRaceId = nextId;
           saveTimerState();
-          renderTimerPanel();
+          renderTimerPanel(pickBtn);
         }
         return;
       }
 
-      if (e.target.closest('[data-timer-start]')) {
+      const startBtn = e.target.closest('[data-timer-start]');
+      if (startBtn) {
         const rs = timerState.races[timerState.activeRaceId];
         if (!rs.running) {
           rs.running = true;
           rs.startedAtMs = Date.now();
           saveTimerState();
-          renderTimerPanel();
+          renderTimerPanel(startBtn);
         }
         return;
       }
 
-      if (e.target.closest('[data-timer-pause]')) {
+      const pauseBtn = e.target.closest('[data-timer-pause]');
+      if (pauseBtn) {
         const rs = timerState.races[timerState.activeRaceId];
         if (rs.running) {
           rs.elapsedMs = getRaceElapsedMs(rs, Date.now());
           rs.running = false;
           rs.startedAtMs = 0;
           saveTimerState();
-          renderTimerPanel();
+          renderTimerPanel(pauseBtn);
         }
         return;
       }
 
-      if (e.target.closest('[data-timer-reset]')) {
+      const resetBtn = e.target.closest('[data-timer-reset]');
+      if (resetBtn) {
         const fr = GUIDE_DATA.funRaces.find(r => r.id === timerState.activeRaceId);
         const ok = await confirmAction({
           title: '確定重置本場計時與成績？',
@@ -4864,8 +5015,9 @@ const GUIDE_DATA = {
         });
         if (!ok) return;
         timerState.races[timerState.activeRaceId] = createEmptyRaceState();
+        FUN_CLASSES.forEach(c => clearLaneTimeError(timerState.activeRaceId, c.key));
         saveTimerState();
-        renderTimerPanel();
+        renderTimerPanel(resetBtn);
         showToast('已重置本場計時與成績');
         return;
       }
@@ -4888,8 +5040,9 @@ const GUIDE_DATA = {
           if (!ok) return;
         }
         rs.lanes[classKey].rawMs = nowElapsed;
+        clearLaneTimeError(timerState.activeRaceId, classKey);
         saveTimerState();
-        renderTimerPanel();
+        renderTimerPanel(stopBtn);
         showToast('已記錄「' + classKey + '班」：' + formatMs(nowElapsed));
         return;
       }
@@ -4904,8 +5057,9 @@ const GUIDE_DATA = {
         });
         if (!ok) return;
         timerState.races[timerState.activeRaceId].lanes[classKey] = { rawMs: null, penalties: 0 };
+        clearLaneTimeError(timerState.activeRaceId, classKey);
         saveTimerState();
-        renderTimerPanel();
+        renderTimerPanel(clearBtn);
         return;
       }
 
@@ -4916,7 +5070,7 @@ const GUIDE_DATA = {
         const lane = timerState.races[timerState.activeRaceId].lanes[classKey];
         lane.penalties = Math.max(0, Math.min(99, (lane.penalties || 0) + delta));
         saveTimerState();
-        renderTimerPanel();
+        renderTimerPanel(penBtn);
         return;
       }
 
@@ -4966,7 +5120,14 @@ const GUIDE_DATA = {
       }
     });
 
-    targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const tabRect = targetTab.getBoundingClientRect();
+    const listRect = tablist.getBoundingClientRect();
+    const pad = 24;
+    if (tabRect.left < listRect.left + pad) {
+      tablist.scrollLeft -= (listRect.left + pad) - tabRect.left;
+    } else if (tabRect.right > listRect.right - pad) {
+      tablist.scrollLeft += tabRect.right - (listRect.right - pad);
+    }
     requestAnimationFrame(updateTabScrollUI);
 
     if (updateUrl) {
@@ -5074,7 +5235,7 @@ const GUIDE_DATA = {
     else if (e.key === 'End') next = tabs.length - 1;
     if (next >= 0) {
       e.preventDefault();
-      tabs[next].focus();
+      tabs[next].focus({ preventScroll: true });
       activateTab(tabs[next].dataset.key, true);
     }
   });
