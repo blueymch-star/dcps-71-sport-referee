@@ -1,14 +1,17 @@
 # 交接紀錄 (handoff.md) — dcps-71-sport-referee
 
-- **更新時間**：2026-12-08
+- **更新時間**：2026-12-09
 - **線上網址**：https://blueymch-star.github.io/dcps-71-sport-referee/
 - **GitHub 儲存庫**：https://github.com/blueymch-star/dcps-71-sport-referee (`main`)
 
 ---
 
-## 📌 最新完成事項（2026-12-07 ～ 2026-12-08）
+## 📌 最新完成事項（2026-12-07 ～ 2026-12-09）
 
-1. **修正計時台按鈕與分頁切換跳回頁面頂端問題**：
+1. **固定計時台各班「停錶記錄／重停覆寫」按鈕反黃狀態**：
+   - 未記錄時（含 `:hover`／`:focus-visible`）維持珊瑚粉 `var(--coral)`，不預先反黃；只要該班已有時間記錄（點擊停錶或手動輸入），按鈕即套用 `.is-recorded` 固定為山吹黃 `var(--yamabuki)`，移開游標、操作他班或懸停／重停覆寫都不再變色。
+   - 僅於點擊單班「✕ 清除」或「🔄 重置本場」清除紀錄時恢復珊瑚粉；班級卡片原本的名次底色維持不變（`index.html`：`192,755 bytes`）。
+2. **修正計時台按鈕與分頁切換跳回頁面頂端問題（`6ad62cc`）**：
    - 將 `renderTimerPanel()` 拆為首次建立骨架（`ensureTimerPanelShell()`）＋原地（in-place）DOM 更新，點擊鳴槍／停錶／違規計次／清除／重置／場次切換與輸入確認時不再整塊覆寫 `#timer-mount` 的 `innerHTML`，並保留焦點、規則折疊狀態及觸發按鈕（`anchorEl`）的畫面錨定位置。
    - 將 `activateTab()` 的 `targetTab.scrollIntoView(...)` 改為僅調整 `tablist.scrollLeft`（加上鍵盤切換 `focus({ preventScroll: true })`），避免黏滯分頁列在捲動狀態切換時觸發垂直捲動跳回頂端。
    - 已於 `390×844` 手機視窗實測全部操作（鳴槍、停錶、違規計次、底部總表切換場次、分頁切換、重置對話框）皆維持原本捲動位置且無 Console 錯誤。

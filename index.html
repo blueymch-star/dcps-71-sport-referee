@@ -1840,7 +1840,14 @@
     color: var(--ink);
   }
 
-  .btn-stop:hover:not(:disabled) {
+  .btn-stop:hover:not(:disabled),
+  .btn-stop:focus-visible:not(:disabled) {
+    background: var(--coral);
+  }
+
+  .btn-stop.is-recorded,
+  .btn-stop.is-recorded:hover:not(:disabled),
+  .btn-stop.is-recorded:focus-visible:not(:disabled) {
     background: var(--yamabuki);
   }
 
@@ -4821,6 +4828,7 @@ const GUIDE_DATA = {
       const stopBtn = card.querySelector('[data-lane-stop="' + c.key + '"]');
       if (stopBtn) {
         stopBtn.disabled = !hasElapsed && !isRecorded;
+        stopBtn.classList.toggle('is-recorded', isRecorded);
         stopBtn.textContent = isRecorded ? '↺ 重停覆寫' : '⏹ 停錶記錄';
       }
 
