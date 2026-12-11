@@ -2760,24 +2760,25 @@ const GUIDE_DATA = {
       "eventNo": "19",
       "time": "10:00",
       "title": "大庄躍進",
-      "participants": "每班 22 人",
-      "timingRule": "鳴槍後開始計時，採計第 20 位小朋友完成時間；最後一位須穿號碼衣，通過起終點線為計時依據。",
-      "distance": "5 公尺折返",
-      "layoutType": "roundtrip",
+      "participants": "每班 22 人（2 人一組 A、B，共 11 組）",
+      "timingRule": "鳴槍後開始計時，採計第 10 組小朋友完成時間為成績判斷依據；第 10 組同學須穿號碼衣，以該組跳躍者 A 通過起終點線作為停錶計時依據。",
+      "distance": "5 公尺折返（兩人合作過河・免交通錐）",
+      "layoutType": "roundtrip_line",
       "equipment": [
         "巧拼 ×2 ×5（共 10 塊）",
-        "交通錐 ×5",
-        "號碼衣 ×5",
+        "號碼衣 ×5（第 10 組穿）",
         "碼表 ×5"
       ],
       "rules": [
-        "起點與折返點相距 5 公尺；起點線後方設有「預備線」，兩線之間為交接區。",
-        "利用兩塊巧拼保持平衡前進，前進過程中雙腳必須踩在巧拼上，不可落地。",
-        "第一位繞過折返點交通錐折返後，將巧拼傳給下一位；未輪到學生須在「預備線」後方蹲下等待。"
+        "起點與折返點相距 5 公尺，出發前人與巧拼須位於起終點線後方；起點線後方設有「預備線」，兩線之間為交接區。",
+        "採兩人合作過河：去程由 A 學生移動巧拼、B 學生雙腳跳入巧拼內前進；B 學生踩巧拼完全越過「折返線」後互換角色，改由 B 移動巧拼、A 雙腳跳入巧拼內返回起終點線。",
+        "前進過程中負責跳躍的學生雙腳須踩在巧拼上不可落地；回到起終點線後方（交接區內）方可將巧拼交給下一組，未輪到及已完成之組別須在「預備線」後方蹲下等待。",
+        "第 10 組同學必須穿上號碼衣以利裁判識別及計時，以該組跳躍者 A 通過起終點線作為停錶計時依據。"
       ],
       "penalties": [
-        "人若中途掉落在巧拼外，須在原地放好巧拼、雙腳重新回到巧拼上才可前進；未回到即前進者每次加罰 5 秒。",
-        "越過起點線提前交接，每次違規加罰 5 秒。"
+        "未達折返線即提前換手折返，每次違規加罰 5 秒。",
+        "掉落巧拼外未原地站回即前進，每次違規加罰 5 秒（須原地停止、放好巧拼且雙腳重新站回巧拼上才可繼續前進）。",
+        "越過起終點線提前交接，每次違規加罰 5 秒。"
       ]
     },
     {
@@ -2956,8 +2957,8 @@ const GUIDE_DATA = {
             "器材組小志工 9 位"
           ],
           "notes": [
-            "依三、四、五、六、二、一年級順序擺放並撤換各場器材（注意五年級 5m、六年級 A↔B 雙向免錐、二年級中段每道 4 飛盤）。",
-            "清點並分發號碼衣×5（交各道最後一棒）、碼表×5（交起終點裁判）。"
+            "依三、四、五、六、二、一年級順序擺放並撤換各場器材（注意五年級 5m 折返線免錐、六年級 A↔B 雙向免錐、二年級中段每道 4 飛盤）。",
+            "清點並分發號碼衣×5（一般交最後一棒／組；五年級改交第 10 組）、碼表×5（交起終點裁判）。"
           ]
         },
         "family": {
@@ -3058,12 +3059,12 @@ const GUIDE_DATA = {
         "fun": {
           "role": "賽道暨折返／對側組",
           "posType": "turn",
-          "location": "1–5年級：折返點交通錐｜10:10 六年級：B 邊對側交接區",
+          "location": "1–4及2年級：折返點交通錐｜五年級：5m 折返線｜六年級：B 邊對側交接區",
           "partners": [
             "依琳、庭歡"
           ],
           "notes": [
-            "1–5 年級看守折返點交通錐與賽道違規；六年級改駐守 B 邊對側交接區。",
+            "1–4、2 年級看守折返點交通錐與賽道違規；五年級改看守 5m 折返線（須踩巧拼完全越過折返線才可換手折返，及落腳未原地站回違規）；六年級駐守 B 邊對側交接區。",
             "協助確認 B 邊最後一棒穿妥號碼衣與預備線秩序，衝線後將違規次數回報給德榮。"
           ]
         },
@@ -3119,7 +3120,7 @@ const GUIDE_DATA = {
             "器材組小志工 9 位"
           ],
           "notes": [
-            "統籌 6 場趣味賽器材擺放、換場與回收（注意五年級 5m 折返、六年級 A↔B 雙向無錐、二年級中段每道 4 飛盤）。"
+            "統籌 6 場趣味賽器材擺放、換場與回收（注意五年級 5m 折返線無錐、六年級 A↔B 雙向無錐、二年級中段每道 4 飛盤）。"
           ]
         },
         "family": {
@@ -3166,12 +3167,12 @@ const GUIDE_DATA = {
         "fun": {
           "role": "賽道暨折返／對側組",
           "posType": "turn",
-          "location": "1–5年級：折返點交通錐｜10:10 六年級：B 邊對側交接區",
+          "location": "1–4及2年級：折返點交通錐｜五年級：5m 折返線｜六年級：B 邊對側交接區",
           "partners": [
             "怡伶、依琳"
           ],
           "notes": [
-            "1–5 年級看守折返點交通錐與賽道違規；六年級改駐守 B 邊對側交接區。",
+            "1–4、2 年級看守折返點交通錐與賽道違規；五年級改看守 5m 折返線（須踩巧拼完全越過折返線才可換手折返，及落腳未原地站回違規）；六年級駐守 B 邊對側交接區。",
             "協助確認 B 邊最後一棒穿妥號碼衣與預備線秩序，衝線後將違規次數回報給德榮。"
           ]
         },
@@ -3218,12 +3219,12 @@ const GUIDE_DATA = {
         "fun": {
           "role": "賽道暨折返／對側組",
           "posType": "turn",
-          "location": "1–5年級：折返點交通錐｜10:10 六年級：B 邊對側交接區",
+          "location": "1–4及2年級：折返點交通錐｜五年級：5m 折返線｜六年級：B 邊對側交接區",
           "partners": [
             "怡伶、庭歡"
           ],
           "notes": [
-            "1–5 年級看守折返點交通錐與賽道違規；六年級改駐守 B 邊對側交接區。",
+            "1–4、2 年級看守折返點交通錐與賽道違規；五年級改看守 5m 折返線（須踩巧拼完全越過折返線才可換手折返，及落腳未原地站回違規）；六年級駐守 B 邊對側交接區。",
             "協助確認 B 邊最後一棒穿妥號碼衣與預備線秩序，衝線後將違規次數回報給德榮。"
           ]
         },
@@ -3274,7 +3275,8 @@ const GUIDE_DATA = {
             "怡文(乙)、佩怡(丙)、佩娟(丁)、靖旻(戊)"
           ],
           "notes": [
-            "負責甲班賽道：看守預備線與起終點交接區（抓越線 +5 秒），確認最後一棒穿號碼衣衝線停錶回報德榮。"
+            "負責甲班賽道：看守預備線與起終點交接區（抓越線 +5 秒），確認最後一棒穿號碼衣衝線停錶回報德榮。",
+            "五年級《大庄躍進》改由「第 10 組」穿號碼衣（非最後一組），以該組跳躍者 A 通過起終點線停錶。"
           ]
         },
         "family": {
@@ -3326,7 +3328,8 @@ const GUIDE_DATA = {
             "宛融(甲)、佩怡(丙)、佩娟(丁)、靖旻(戊)"
           ],
           "notes": [
-            "負責乙班賽道：看守預備線與交接區（抓越線 +5 秒），最後一棒穿號碼衣通過起終點線停錶報給德榮。"
+            "負責乙班賽道：看守預備線與交接區（抓越線 +5 秒），最後一棒穿號碼衣通過起終點線停錶報給德榮。",
+            "五年級《大庄躍進》改由「第 10 組」穿號碼衣（非最後一組），以該組跳躍者 A 通過起終點線停錶。"
           ]
         },
         "family": {
@@ -3378,7 +3381,8 @@ const GUIDE_DATA = {
             "宛融(甲)、怡文(乙)、佩娟(丁)、靖旻(戊)"
           ],
           "notes": [
-            "負責丙班賽道：看守起終點交接與碼表計時（抓越線 +5 秒），最後一棒穿號碼衣過線停錶回報德榮。"
+            "負責丙班賽道：看守起終點交接與碼表計時（抓越線 +5 秒），最後一棒穿號碼衣過線停錶回報德榮。",
+            "五年級《大庄躍進》改由「第 10 組」穿號碼衣（非最後一組），以該組跳躍者 A 通過起終點線停錶。"
           ]
         },
         "family": {
@@ -3430,7 +3434,8 @@ const GUIDE_DATA = {
             "宛融(甲)、怡文(乙)、佩怡(丙)、靖旻(戊)"
           ],
           "notes": [
-            "負責丁班賽道：看守起終點線與預備線秩序（抓越線 +5 秒），最後一棒穿號碼衣過線停錶報德榮。"
+            "負責丁班賽道：看守起終點線與預備線秩序（抓越線 +5 秒），最後一棒穿號碼衣過線停錶報德榮。",
+            "五年級《大庄躍進》改由「第 10 組」穿號碼衣（非最後一組），以該組跳躍者 A 通過起終點線停錶。"
           ]
         },
         "family": {
@@ -3482,7 +3487,8 @@ const GUIDE_DATA = {
             "宛融(甲)、怡文(乙)、佩怡(丙)、佩娟(丁)"
           ],
           "notes": [
-            "負責戊班賽道：看守起終點交接與計時（抓越線 +5 秒），最後一棒穿號碼衣過線停錶報給德榮。"
+            "負責戊班賽道：看守起終點交接與計時（抓越線 +5 秒），最後一棒穿號碼衣過線停錶報給德榮。",
+            "五年級《大庄躍進》改由「第 10 組」穿號碼衣（非最後一組），以該組跳躍者 A 通過起終點線停錶。"
           ]
         },
         "family": {
@@ -3557,7 +3563,28 @@ const GUIDE_DATA = {
   function buildCourseSvg(item) {
     const dist = item.distance || '';
     if (item.layoutType === 'twoway') {
-      return '<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
+      if (item.layoutType === 'roundtrip_line') {
+      return '<svg viewBox="0 0 540 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
+        '<rect x="4" y="4" width="532" height="124" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<rect x="86" y="18" width="60" height="92" fill="#EDF6FA"/>' +
+        '<line x1="86" y1="16" x2="86" y2="112" stroke="#635D5B" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<line x1="146" y1="16" x2="146" y2="112" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<line x1="468" y1="16" x2="468" y2="112" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<text x="44" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#635D5B">蹲下等待</text>' +
+        '<text x="86" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#635D5B">預備線</text>' +
+        '<text x="116" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">交接區</text>' +
+        '<text x="146" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">起終點線</text>' +
+        '<text x="468" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">折返線(免錐)</text>' +
+        '<line x1="164" y1="44" x2="448" y2="44" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="450,44 438,37 438,51" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="307" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">去程：A 移巧拼・B 雙腳跳入前進</text>' +
+        '<line x1="448" y1="74" x2="164" y2="74" stroke="#A8D3E6" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="162,74 174,67 174,81" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="307" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">回程：完全越過折返線互換（B 移巧拼・A 雙腳跳回）</text>' +
+        '<text x="307" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#3E3A39">⇄ 5 公尺折返（第 10 組穿號碼衣・跳躍者 A 過線停錶）</text>' +
+      '</svg>';
+    }
+    return '<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
         '<rect x="4" y="4" width="532" height="112" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
         '<rect x="76" y="18" width="52" height="82" fill="#EDF6FA"/>' +
         '<rect x="412" y="18" width="52" height="82" fill="#EDF6FA"/>' +
@@ -3602,6 +3629,27 @@ const GUIDE_DATA = {
         '<polygon points="162,74 174,67 174,81" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
         '<text x="307" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">回程：孩子移敏捷圈・家長雙腳跳進圈</text>' +
         '<text x="307" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3E3A39">⇄ 10 公尺折返（藍・黃・紫・橘四隊）</text>' +
+      '</svg>';
+    }
+    if (item.layoutType === 'roundtrip_line') {
+      return '<svg viewBox="0 0 540 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
+        '<rect x="4" y="4" width="532" height="124" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<rect x="86" y="18" width="60" height="92" fill="#EDF6FA"/>' +
+        '<line x1="86" y1="16" x2="86" y2="112" stroke="#635D5B" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<line x1="146" y1="16" x2="146" y2="112" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<line x1="468" y1="16" x2="468" y2="112" stroke="#3E3A39" stroke-width="2.5"/>' +
+        '<text x="44" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#635D5B">蹲下等待</text>' +
+        '<text x="86" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#635D5B">預備線</text>' +
+        '<text x="116" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">交接區</text>' +
+        '<text x="146" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">起終點線</text>' +
+        '<text x="468" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">折返線(免錐)</text>' +
+        '<line x1="164" y1="44" x2="448" y2="44" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="450,44 438,37 438,51" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="307" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">去程：A 移巧拼・B 雙腳跳入前進</text>' +
+        '<line x1="448" y1="74" x2="164" y2="74" stroke="#A8D3E6" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="162,74 174,67 174,81" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/>' +
+        '<text x="307" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3E3A39">回程：完全越過折返線互換（B 移巧拼・A 雙腳跳回）</text>' +
+        '<text x="307" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#3E3A39">⇄ 5 公尺折返（第 10 組穿號碼衣・跳躍者 A 過線停錶）</text>' +
       '</svg>';
     }
     return '<svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(dist) + '">' +
@@ -3682,8 +3730,8 @@ const GUIDE_DATA = {
       tab: '五｜躍進(5m)',
       laneStart: '巧拼×2',
       midNote: '5m',
-      distLabel: '5m 折返（縮短）',
-      placement: '起點交接區每道放「巧拼×2」（共 10 塊）；⚠️ 距離縮短為 5 公尺，5m 折返線每道擺「交通錐×1」；號碼衣×5 交最後一位、碼表×5 交裁判。'
+      distLabel: '5m 折返線（免錐）',
+      placement: '起點交接區每道放「巧拼×2」（共 10 塊）；⚠️ 距離縮短為 5 公尺、改採「折返線」免放交通錐；號碼衣×5 交第 10 組、碼表×5 交裁判。'
     },
     fun_g6: {
       tab: '六｜呼拉圈',
@@ -3735,23 +3783,29 @@ const GUIDE_DATA = {
       if (isTwoWay) {
         rowsHtml += '<rect x="274" y="' + y + '" width="44" height="20" fill="#FEF7E3"/>' +
           '<text x="296" y="' + (y + 13) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#3E3A39">24棒號碼衣</text>';
-      } else {
+      } else if (!isFiveM) {
         rowsHtml += '<polygon points="' + coneX + ',' + (y + 3) + ' ' + (coneX - 6) + ',' + (y + 17) + ' ' + (coneX + 6) + ',' + (y + 17) + '" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/>';
       }
     });
 
-    const rightHeader = isTwoWay ? 'B邊起點/預備' : (isFiveM ? '5m 折返錐' : '10m 折返錐');
+    const rightHeader = isTwoWay ? 'B邊起點/預備' : (isFiveM ? '5m 折返線(免錐)' : '10m 折返錐');
     const rightLine = isTwoWay
       ? '<line x1="274" y1="36" x2="274" y2="168" stroke="#3E3A39" stroke-width="2"/><line x1="318" y1="36" x2="318" y2="168" stroke="#635D5B" stroke-width="1.5" stroke-dasharray="3 2"/>'
-      : '<line x1="' + coneX + '" y1="36" x2="' + coneX + '" y2="168" stroke="#3E3A39" stroke-width="1.8" stroke-dasharray="3 2"/>';
+      : (isFiveM
+        ? '<line x1="' + coneX + '" y1="36" x2="' + coneX + '" y2="168" stroke="#3E3A39" stroke-width="2.2"/>'
+        : '<line x1="' + coneX + '" y1="36" x2="' + coneX + '" y2="168" stroke="#3E3A39" stroke-width="1.8" stroke-dasharray="3 2"/>');
 
     const midBanner = isFrisbee
       ? '<text x="218" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">中段每道4飛盤(共20)</text>'
       : (isFiveM
-        ? '<text x="176" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">⚠️ 縮短為 5 公尺折返</text>'
+        ? '<text x="176" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">⚠️ 5m 折返線（兩人過河・免錐）</text>'
         : (isTwoWay
           ? '<text x="196" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">A↔B 雙向 10m（免放交通錐）</text>'
           : ''));
+
+    const footerNote = isFiveM
+      ? '⏱ 碼表×5 交起終點裁判 ｜ 🎽 號碼衣×5 交各道第 10 組（跳躍者 A 過線停錶）'
+      : '⏱ 碼表×5 交起終點裁判 ｜ 🎽 號碼衣×5 交各道最後一棒';
 
     return '<svg viewBox="0 0 360 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(fr.gradeLabel + fr.title) + '器材擺放圖">' +
       '<rect x="2" y="2" width="356" height="194" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.2"/>' +
@@ -3766,7 +3820,7 @@ const GUIDE_DATA = {
       '<line x1="110" y1="36" x2="110" y2="168" stroke="#3E3A39" stroke-width="2"/>' +
       rightLine +
       '<rect x="6" y="172" width="348" height="20" rx="8" fill="#FEF7E3" stroke="#3E3A39" stroke-width="1.5"/>' +
-      '<text x="180" y="185" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">⏱ 碼表×5 交起終點裁判 ｜ 🎽 號碼衣×5 交各道最後一棒</text>' +
+      '<text x="180" y="185" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3E3A39">' + footerNote + '</text>' +
     '</svg>';
   }
 
